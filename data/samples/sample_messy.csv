@@ -1,0 +1,13 @@
+note,price,odometer,year,manufacturer,model,condition,fuel,type,drive,state,paint_color,cylinders,lat,long
+"complete, valid",99999.0,45000,2019,Toyota,camry se,excellent,gas,sedan,fwd,ca,,,,
+only required fields,,,2012,honda,,,,,,,,,,
+unknown manufacturer + unknown color,,150000,2005,lada,,,,,,,neon pink,,,
+year as text (invalid),,80000,two thousand,ford,,,,,,,,,,
+missing manufacturer (invalid),,,2015,,,,,,,,,,,
+year in the future (invalid),,,2035,bmw,,,,,,,,,,
+extreme odometer (invalid),,9999999,2010,chevrolet,,,,,,,,,,
+negative odometer (invalid),,-5,2016,nissan,,,,,,,,,,
+extreme but valid: new Porsche,,1200,2025,porsche,911 turbo s,like new,,coupe,4wd,,,6 cylinders,,
+very old but in scope,,210000,1981,chevrolet,,,,pickup,rwd,,,8 cylinders,,
+latitude out of range (warning),,,2020,kia,,,,,,,,,123.0,-80.0
+odometer with comma,,"98,500",2017,jeep,,,,SUV ,4WD,,,,,

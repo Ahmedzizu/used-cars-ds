@@ -1,0 +1,4 @@
+model,default_cv_RMSE,tuned_cv_RMSE,tuned_cv_std,tuned_train_RMSE,best_params,configs_tried,default_cv_time_s,tuning_time_s,refit_time_s
+linear_regression,9753.354350597981,9753.354350597972,380.30600534811884,9653.851243608398,{'regressor__fit_intercept': False},2,4.9,8.6,1.45
+decision_tree_regressor,10940.135821872118,9614.734339075709,297.82759562911093,8447.733071726394,"{'ccp_alpha': 0.0, 'max_depth': 14, 'min_samples_leaf': 20}",45,4.6,75.9,2.07
+adaboost_regressor,13123.859421969106,9205.244521675979,241.01069190715654,7567.16777879511,"{'n_estimators': 100, 'loss': 'linear', 'learning_rate': 0.05, 'estimator__max_depth': 8}",8,16.5,447.5,110.37

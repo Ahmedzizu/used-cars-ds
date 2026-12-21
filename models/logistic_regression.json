@@ -1,0 +1,39 @@
+{
+  "task": "classification",
+  "best_params": {
+    "C": 1.0
+  },
+  "cv_F1_macro": 0.7823216823964981,
+  "test": {
+    "Accuracy": 0.785,
+    "Precision": 0.7856,
+    "Recall": 0.7847,
+    "F1": 0.7851,
+    "Specificity": 0.8926,
+    "ROC_AUC": 0.9175,
+    "cv_F1": 0.7823,
+    "fit_time_s": 21.44,
+    "inference_ms_per_1000": 18.2261,
+    "size_kb": 47.1768
+  },
+  "labels": [
+    "cheap",
+    "mid",
+    "expensive"
+  ],
+  "band_thresholds": [
+    8000.0,
+    17700.0
+  ],
+  "preprocessing": {
+    "features": "engineered",
+    "num_impute": "median",
+    "cat_impute": "constant",
+    "add_indicator": false,
+    "scaler": "standard",
+    "outliers": "iqr",
+    "pca": null
+  },
+  "trained_rows": 31792,
+  "seed": 42
+}

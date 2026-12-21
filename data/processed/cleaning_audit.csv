@@ -1,0 +1,8 @@
+step,rows_before,rows_after,rows_removed,note
+start (raw sample),50000,50000,0,
+invalid price removed,50000,47819,2181,"kept 500 <= price <= 200,000 (0, 1, 1e24 are fake listings)"
+missing / out-of-scope year removed,47819,46363,1456,kept 1980 <= year <= 2027
+untrustworthy odometer set to missing,46363,46363,0,"480 values (>1M miles, <=0, broken or rolled-over flag)"
+duplicate listings removed (same details),46363,43400,2963,"key: price, year, manufacturer, model, odometer, region"
+duplicate listings removed (same VIN),43400,39741,3659,same car posted again with different price/details
+unused / leaking columns dropped,39741,39741,0,23 columns

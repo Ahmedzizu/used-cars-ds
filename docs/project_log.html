@@ -1,0 +1,313 @@
+<title>سجل مشروع العربيات المستعملة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a work log read like a service record — one stage per block, problem → action → result, owner tag on each. */
+:root {
+  --bg: #f4f6f8; --surface: #ffffff; --ink: #18202c; --muted: #5a6575; --line: #dde3ea;
+  --accent: #1f5fa8; --found: #b45309; --found-bg: #fff4e5; --done: #1d7a4f; --done-bg: #e8f6ee;
+  --cut: #a8323e; --cut-bg: #fdecee; --code-bg: #eef2f6;
+  --f-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161d; --surface: #181f28; --ink: #e6ebf1; --muted: #9aa6b5; --line: #2a3441;
+  --accent: #7fb0ec; --found: #f0a54a; --found-bg: #2e2416; --done: #5cc995; --done-bg: #15291f;
+  --cut: #f08a95; --cut-bg: #2e181b; --code-bg: #212a35; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #181f28; --ink: #e6ebf1; --muted: #9aa6b5; --line: #2a3441;
+  --accent: #7fb0ec; --found: #f0a54a; --found-bg: #2e2416; --done: #5cc995; --done-bg: #15291f;
+  --cut: #f08a95; --cut-bg: #2e181b; --code-bg: #212a35; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { direction: rtl; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2rem 4rem; }
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 2rem; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.3; margin: 0; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1rem; color: var(--muted); font-weight: 500; }
+p { margin: 0; max-width: 68ch; }
+code, .num { font-family: var(--f-mono); font-size: .88em; }
+code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+header { display: grid; gap: .6rem; }
+.lede { color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; color: var(--muted); font-size: .9rem; }
+.funnel { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.funnel div { background: var(--surface); padding: .9rem 1rem; display: grid; gap: .1rem; }
+.funnel b { font-family: var(--f-mono); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.funnel span { color: var(--muted); font-size: .85rem; }
+nav.toc { display: flex; flex-wrap: wrap; gap: .4rem; }
+nav.toc a { color: var(--accent); text-decoration: none; border: 1px solid var(--line); background: var(--surface); padding: .25rem .7rem; border-radius: 999px; font-size: .88rem; }
+nav.toc a:hover, nav.toc a:focus-visible { border-color: var(--accent); outline: none; }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.4rem; display: grid; gap: 1rem; min-width: 0; }
+.stage-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
+.owner { font-size: .82rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: .1rem .65rem; white-space: nowrap; }
+.files { font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.box { border-radius: 8px; padding: .9rem 1rem; display: grid; gap: .45rem; min-width: 0; }
+.box h4 { margin: 0; font-family: var(--f-display); font-size: .92rem; letter-spacing: .01em; }
+.found { background: var(--found-bg); } .found h4 { color: var(--found); }
+.did { background: var(--done-bg); } .did h4 { color: var(--done); }
+.cut { background: var(--cut-bg); } .cut h4 { color: var(--cut); }
+ul { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: .3rem; }
+.result { border-inline-start: 3px solid var(--accent); padding-inline-start: .9rem; display: grid; gap: .4rem; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: start; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: .82rem; }
+td.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; direction: ltr; text-align: end; }
+tr.win td { background: var(--done-bg); }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; }
+.person { border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem; background: var(--surface); display: grid; gap: .35rem; }
+.person b { font-family: var(--f-display); }
+.person span { color: var(--muted); font-size: .88rem; }
+footer { color: var(--muted); font-size: .85rem; }
+a { color: var(--accent); }
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+<header>
+  <h1>سجل مشروع العربيات المستعملة</h1>
+  <p class="lede">كل مرحلة من المشروع متسجلة هنا: لقينا إيه في الداتا، عملنا إيه، شلنا إيه وليه، والنتيجة بالأرقام. لما نقسم المشروع على السبعة، كل واحد يفتح المرحلة بتاعته ويعرف حكايتها كاملة.</p>
+  <div class="meta"><span>Benha University · Data Science</span><span>Craigslist Used Cars (Kaggle)</span><span>آخر تحديث: <span class="num">2026-12-21</span></span></div>
+</header>
+
+<section class="funnel" aria-label="حجم الداتا في كل مرحلة">
+  <div><b>295,451</b><span>صف في الداتا الخام (41 عمود)</span></div>
+  <div><b>50,000</b><span>عينة عشوائية (seed 42)</span></div>
+  <div><b>39,741</b><span>بعد التنضيف (79%)</span></div>
+  <div><b>31,792</b><span>train (80%)</span></div>
+  <div><b>7,949</b><span>test (20%)، محدش بيلمسه غير في الآخر</span></div>
+</section>
+
+<nav class="toc" aria-label="المراحل">
+  <a href="#s1">1 · الداتا</a><a href="#s2">2 · التنضيف</a><a href="#s3">3 · EDA</a><a href="#s4">4 · تجارب E01–E05</a>
+  <a href="#s5">5 · Regression</a><a href="#s6">6 · Classification</a><a href="#s7">7 · Clustering</a>
+  <a href="#s8">8 · تجارب E06–E09</a><a href="#s9">9 · التطبيق والبونص</a><a href="#team">تقسيم التيم</a>
+</nav>
+
+<!-- ============================== 1 -->
+<section class="stage" id="s1">
+  <div class="stage-head"><h2>1 · تحميل الداتا وفهمها</h2><span class="owner">العضو 1</span></div>
+  <div class="files">الملفات: <code>notebooks/01_data_overview.ipynb</code><code>data/interim/vehicles_sample_50k.csv</code></div>
+  <div class="cols">
+    <div class="box found"><h4>لقينا إيه</h4><ul>
+      <li>أول تحميل للملف كان <b>ناقص وبايظ</b> (حوالي 99MB من 260MB)، والـ unzip رفضه.</li>
+      <li>الداتا اتحدثت على Kaggle: <span class="num">295,451</span> صف و<span class="num">41</span> عمود، مش 426 ألف و26 زي النسخة القديمة.</li>
+      <li>عمود <code>price</code> متخزن كنص، لأن فيه أسعار وهمية ضخمة (<span class="num">1e24</span>) مش بتدخل في int.</li>
+      <li>قيم ناقصة كتير: <code>condition</code> 46% و<code>cylinders</code> 27% و<code>paint_color</code> 25% و<code>drive</code> 24%، و<code>size</code> و<code>county</code> فاضيين 100%.</li>
+      <li><span class="num">10,288</span> عربية سعرها 0، وعداد كيلومترات لحد 10 مليون، و<span class="num">64,442</span> إعلان متكرر.</li>
+      <li><code>model</code> فيه <span class="num">27,958</span> قيمة مختلفة، كل بائع بيكتبه بطريقته.</li>
+    </ul></div>
+    <div class="box did"><h4>عملنا إيه</h4><ul>
+      <li>مسحنا الملف البايظ ونزلناه من جديد، واتأكدنا إنه سليم (<code>unzip -t</code>).</li>
+      <li>عملنا بيئة Python خاصة بالمشروع (<code>.venv</code>) و<code>requirements.txt</code>.</li>
+      <li>أخدنا عينة 50 ألف صف بـ <code>random_state=42</code> <b>من الداتا الخام قبل التنضيف</b>، عشان المشاكل الحقيقية تفضل موجودة ونعرض قبل وبعد.</li>
+      <li>شيلنا من العينة الأعمدة النصية التقيلة بس (الروابط والوصف)، عشان حجم الملف ينزل من مئات الميجا لـ 13.8MB.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ============================== 2 -->
+<section class="stage" id="s2">
+  <div class="stage-head"><h2>2 · التنضيف والـ Preprocessing Pipeline</h2><span class="owner">العضو 2</span></div>
+  <div class="files">الملفات: <code>notebooks/02_preprocessing.ipynb</code><code>src/cleaning.py</code><code>src/preprocessing.py</code><code>src/data.py</code></div>
+  <div class="tbl"><table>
+    <thead><tr><th>قاعدة التنضيف</th><th>قبل</th><th>بعد</th><th>اتشال</th><th>السبب</th></tr></thead>
+    <tbody>
+      <tr><td>سعر مش منطقي</td><td class="n">50,000</td><td class="n">47,819</td><td class="n">2,181</td><td>سعر برا 500 – 200,000 دولار، زي 0 و1 و1e24</td></tr>
+      <tr><td>سنة ناقصة أو قبل 1980</td><td class="n">47,819</td><td class="n">46,363</td><td class="n">1,456</td><td>العربيات الكلاسيك سوق تاني، وده نطاق المشروع</td></tr>
+      <tr><td>عداد مش موثوق ← بقى ناقص</td><td class="n">46,363</td><td class="n">46,363</td><td class="n">0</td><td>480 قيمة: أكتر من مليون ميل، أو ≤ 0، أو عليها علامة broken/rolled-over</td></tr>
+      <tr><td>إعلان مكرر (نفس التفاصيل)</td><td class="n">46,363</td><td class="n">43,400</td><td class="n">2,963</td><td>المعرض بينزل نفس العربية أكتر من مرة</td></tr>
+      <tr><td>إعلان مكرر (نفس الـ VIN)</td><td class="n">43,400</td><td class="n">39,741</td><td class="n">3,659</td><td>نفس العربية بسعر أو تفاصيل مختلفة</td></tr>
+    </tbody></table></div>
+  <div class="cols">
+    <div class="box cut"><h4>شلنا الأعمدة دي وليه</h4><ul>
+      <li><code>monthly_payment</code>: القسط محسوب من السعر نفسه، يعني <b>تسريب للهدف (leakage)</b>.</li>
+      <li><code>description</code> و<code>title</code>: نص حر وغالبًا السعر مكتوب جواه، برضه leakage.</li>
+      <li><code>id</code> و<code>url</code> والصور و<code>VIN</code>: معرّفات ملهاش علاقة بسعر العربية.</li>
+      <li><code>size</code> و<code>county</code> (فاضيين 100%)، و<code>other_attributes</code> (99%)، وأعمدة <code>address_*</code> و<code>region</code> (تكرار لمعلومة المكان).</li>
+    </ul></div>
+    <div class="box did"><h4>عملنا إيه</h4><ul>
+      <li>شلنا المكرر <b>قبل</b> تقسيم train/test، عشان نفس العربية متقعش في الاتنين.</li>
+      <li>قسمنا 80/20 stratified على شرائح السعر، و<b>حدود فئات السعر اتحسبت من الـ train بس</b>: رخيصة ≤ 8,000، ومتوسطة ≤ 17,700، وغالية فوق كده.</li>
+      <li>Features جديدة: <code>car_age</code> و<code>miles_per_year</code> و<code>cylinders_num</code>، و<code>model_base</code> اللي نزّل 7,865 موديل لـ 1,434.</li>
+      <li>Pipeline واحد: FeatureEngineer ← OutlierCapper ← impute + scale + one-hot. بيعمل fit على الـ train بس، وبنستخدمه هو نفسه في التطبيق.</li>
+      <li>One-hot كسب Ordinal في Linear Regression (RMSE <span class="num">9,841</span> مقابل <span class="num">11,640</span>).</li>
+    </ul></div>
+  </div>
+  <div class="result"><h3>ملاحظة مهمة للمناقشة</h3><p>الـ <code>condition</code> ناقص في <b>55%</b> من إعلانات المعارض و<b>15%</b> بس من إعلانات الأفراد. يعني الـ missing مش عشوائي ووراه معلومة، وده سبب إننا عاملناه كفئة لوحده اسمها <code>"missing"</code>.</p></div>
+</section>
+
+<!-- ============================== 3 -->
+<section class="stage" id="s3">
+  <div class="stage-head"><h2>3 · التحليل الاستكشافي (EDA)</h2><span class="owner">العضو 3</span></div>
+  <div class="files">الملفات: <code>notebooks/03_eda.ipynb</code><code>reports/figures/03_*.html</code></div>
+  <div class="cols">
+    <div class="box found"><h4>أهم اللي لقيناه (13 سؤال، على الـ train بس)</h4><ul>
+      <li>السعر ملتوي يمين جامد (skew <span class="num">2.84</span>)، لكن بعد log يبقى تقريبًا متماثل (<span class="num">−0.31</span>).</li>
+      <li>العربية بتخسر حوالي 10–15% كل سنة: الجديدة بـ <span class="num">$41.5k</span>، وعندها 5 سنين بـ <span class="num">$23k</span>، وعندها 10 سنين بـ <span class="num">$12k</span>، وبعدها بتثبت حوالين <span class="num">$6k</span>.</li>
+      <li>المعارض بتطلب ضعف الأفراد (<span class="num">$14.7k</span> مقابل <span class="num">$7.5k</span>)، وجزء من السبب إن عربياتهم أحدث (10 سنين مقابل 15).</li>
+      <li>رخصة "parts only" أو "missing" سعرها حوالي <span class="num">$2.5k</span>، والرخصة النضيفة حوالي <span class="num">$12k</span>.</li>
+      <li>ألاسكا وهاواي ومونتانا أغلى ولايات، وميريلاند وإلينوي ونيوجيرسي أرخصهم.</li>
+      <li>قاعدة IQR بتعلّم على 5.5% من العربيات إنها outliers (فوق <span class="num">$43.7k</span>)، بس أغلبها عربيات حقيقية غالية.</li>
+    </ul></div>
+    <div class="box did"><h4>القرارات اللي طلعت منه</h4><ul>
+      <li>Linear Regression هيتدرب على <b>log(price)</b>.</li>
+      <li>مش هنشيل العربيات الغالية، والقرار ده هيتحسم في E02.</li>
+      <li>هنسيب <code>state</code> و<code>lat/long</code> في الـ features لأن المكان بيأثر على السعر.</li>
+      <li>الرسومات الـ 8 المطلوبة كلها موجودة: line و area و histogram و bar و pie و box و scatter و bubble، وكمان heatmap و map.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ============================== 4 -->
+<section class="stage" id="s4">
+  <div class="stage-head"><h2>4 · تجارب الـ Preprocessing (E01 – E05)</h2><span class="owner">العضو 2 (E01, E02) · العضو 5 (E03, E05) · العضو 4 (E04)</span></div>
+  <div class="files">الملفات: <code>notebooks/experiments/E01 … E05</code><code>reports/results/E0*.csv</code></div>
+  <p>كل التجارب ماشية بنفس القاعدة: على الـ train بس، بنفس الـ 5 folds، وبنغير حاجة واحدة بس في كل مرة.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>التجربة</th><th>قارنا إيه</th><th>النتيجة</th><th>القرار</th></tr></thead>
+    <tbody>
+      <tr><td>E01 · Missing</td><td>median+mode، mean+mode، median+"missing"، و+ indicators</td><td>كل الطرق الفرق بينها أقل من 1% في RMSE، يعني جوه الـ noise</td><td>median + فئة "missing"</td></tr>
+      <tr><td>E02 · Outliers</td><td>نسيب الكل، نشيل بـ IQR أو Z، أو نعمل cap بـ IQR أو Z</td><td>الشيل بوّظ النتيجة (+7% لـ +12% RMSE)، والـ IQR cap حسّن Linear (<span class="num">9,753</span> مقابل <span class="num">9,841</span>)</td><td>نسيب كل الصفوف + IQR cap للمدخلات</td></tr>
+      <tr><td>E03 · Scaling</td><td>من غير، Standard، Min-Max</td><td>Logistic من غير scaling: F1 <span class="num">0.68</span> مقابل <span class="num">0.775</span>، وأبطأ ×10. والشجرة مبتفرقش معاها</td><td>StandardScaler</td></tr>
+      <tr><td>E04 · Features</td><td>أصلية، engineered، و engineered + اختيار 100</td><td id="e04-result">الـ engineered كسب في الـ 3 موديلات: Linear RMSE من <span class="num">10,195</span> لـ <span class="num">9,841</span>، و Logistic F1 من <span class="num">0.751</span> لـ <span class="num">0.775</span>. اختيار 100 feature بس كان أسوأ في الكل.</td><td id="e04-decision">engineered من غير selection</td></tr>
+      <tr><td>E05 · PCA</td><td>من غير، 95%، 80%</td><td id="e05-result">PCA بوّظ كل الموديلات: Linear RMSE بقى <span class="num">10,564</span>، والشجرة <span class="num">11,744</span>، و Logistic F1 بقى <span class="num">0.755</span>. 103 component بيحتفظوا بـ 95% من الـ variance، بس مش بالضرورة الاتجاهات اللي بتتوقع السعر.</td><td id="e05-decision">من غير PCA (بنستخدمه بس عشان رسم الـ clusters)</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ============================== 5 -->
+<section class="stage" id="s5">
+  <div class="stage-head"><h2>5 · Regression: توقع السعر</h2><span class="owner">العضو 4</span></div>
+  <div class="files">الملفات: <code>notebooks/04_regression.ipynb</code><code>src/training.py</code><code>models/*_regressor.joblib</code></div>
+  <div class="tbl"><table>
+    <thead><tr><th>الموديل</th><th>CV RMSE</th><th>Test RMSE</th><th>Test MAE</th><th>R²</th><th>وقت التدريب</th></tr></thead>
+    <tbody>
+      <tr class="win"><td>AdaBoost ⭐ (اتختار أوتوماتيك)</td><td class="n">9,205</td><td class="n">9,334</td><td class="n">5,723</td><td class="n">0.646</td><td class="n">110 s</td></tr>
+      <tr><td>Decision Tree</td><td class="n">9,615</td><td class="n">9,792</td><td class="n">5,445</td><td class="n">0.611</td><td class="n">2 s</td></tr>
+      <tr><td>Linear Regression (log)</td><td class="n">9,753</td><td class="n">9,520</td><td class="n">4,763</td><td class="n">0.632</td><td class="n">1.5 s</td></tr>
+    </tbody></table></div>
+  <div class="cols">
+    <div class="box found"><h4>لقينا إيه</h4><ul>
+      <li>الشجرة من غير حدود عملت 29,724 ورقة، و train RMSE <span class="num">156</span> مقابل validation <span class="num">10,940</span>. ده overfitting واضح.</li>
+      <li>AdaBoost أحسن في RMSE، لكن Linear أحسن في MAE، يعني Linear أدق مع العربية العادية وبيغلط أكتر في الغالية.</li>
+      <li>الغلط النسبي كبير في العربيات الرخيصة (median 77%)، لأن غلطة 3,000 دولار في عربية بـ 4,000 كبيرة أوي.</li>
+      <li>R² حوالي 0.65، والباقي مش موجود في الداتا: الفئة، والحوادث، والحالة الحقيقية، والفصال.</li>
+    </ul></div>
+    <div class="box did"><h4>عملنا إيه</h4><ul>
+      <li>Linear على log(price) باستخدام TransformedTargetRegressor.</li>
+      <li>GridSearch للشجرة (45 تركيبة) لقى <code>max_depth=14</code>. وجربنا pruning بـ <code>ccp_alpha</code> ورسمناه.</li>
+      <li>RandomizedSearch لـ AdaBoost (8 تركيبات، لأن كل fit بياخد حوالي دقيقتين).</li>
+      <li>أحسن موديل بيتختار أوتوماتيك بالـ CV RMSE ويتحفظ في <code>model_summary.json</code>.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ============================== 6 -->
+<section class="stage" id="s6">
+  <div class="stage-head"><h2>6 · Classification: فئة السعر</h2><span class="owner">العضو 5</span></div>
+  <div class="files">الملفات: <code>notebooks/05_classification.ipynb</code><code>models/*_classifier.joblib</code></div>
+  <div class="tbl"><table>
+    <thead><tr><th>الموديل</th><th>CV F1</th><th>Accuracy</th><th>F1</th><th>Specificity</th><th>ROC-AUC</th></tr></thead>
+    <tbody>
+      <tr class="win"><td>Logistic Regression ⭐</td><td class="n">0.782</td><td class="n">0.785</td><td class="n">0.785</td><td class="n">0.893</td><td class="n">0.918</td></tr>
+      <tr><td>AdaBoost</td><td class="n">0.750</td><td class="n">0.750</td><td class="n">0.753</td><td class="n">0.875</td><td class="n">0.895</td></tr>
+      <tr><td>Decision Tree</td><td class="n">0.731</td><td class="n">0.745</td><td class="n">0.745</td><td class="n">0.873</td><td class="n">0.878</td></tr>
+    </tbody></table></div>
+  <div class="cols">
+    <div class="box found"><h4>لقينا إيه</h4><ul>
+      <li>الغلط كله تقريبًا بين فئات جنب بعض (رخيصة↔متوسطة، ومتوسطة↔غالية). Logistic غلط بين رخيصة وغالية 118 مرة بس من 7,949.</li>
+      <li>"متوسطة" أصعب فئة، لأنها على الحدود مع الفئتين التانيين.</li>
+      <li>الشجرة لسه بتعمل overfitting حتى بعد الـ tuning (train F1 <span class="num">0.86</span> مقابل CV <span class="num">0.73</span>).</li>
+    </ul></div>
+    <div class="box did"><h4>الـ Threshold</h4><ul>
+      <li>على "غالية مقابل الباقي": threshold 0.3 بيدي recall <span class="num">0.91</span> و precision <span class="num">0.76</span>، و 0.5 بيدي <span class="num">0.82</span> و <span class="num">0.85</span>، و 0.6 بيدي <span class="num">0.75</span> و <span class="num">0.88</span>.</li>
+      <li>في التطبيق فيه slider بيغير الـ threshold ويعرض الـ confusion matrix (بونص).</li>
+      <li>الفئات متوازنة (حوالي 33% لكل فئة)، فمحتجناش SMOTE ولا class weights.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ============================== 7 -->
+<section class="stage" id="s7">
+  <div class="stage-head"><h2>7 · Clustering: شرائح السوق</h2><span class="owner">العضو 6</span></div>
+  <div class="files">الملفات: <code>notebooks/06_clustering.ipynb</code><code>src/clustering.py</code><code>models/kmeans_pipeline.joblib</code></div>
+  <div class="cols">
+    <div class="box found"><h4>المشكلة اللي قابلتنا</h4><ul>
+      <li>أول محاولة (13 نوع جسم + transmission) طلّعت 3 clusters، و<b>كلهم أغلبهم SUV</b>، لأن الـ SUV هو الأكتر في كل حتة. فالـ segments كانت ملهاش معنى.</li>
+      <li>الـ silhouette واطي (حوالي 0.19)، لأن مواصفات العربيات متصلة ببعض ومفيش فواصل واضحة بينها.</li>
+      <li>الـ linkages التانية (single و average و complete) حطت حوالي 99% من العربيات في cluster واحد، مع إن الـ silhouette بتاعها "أعلى".</li>
+    </ul></div>
+    <div class="box did"><h4>الحل</h4><ul>
+      <li>جمعنا أنواع الجسم في <code>body_group</code>: car و suv و truck و van و other، وشيلنا transmission (90% منه automatic).</li>
+      <li>k اتختار بالـ elbow والـ silhouette: k=3 و k=4 متعادلين، فاخترنا <b>k=4</b> لأنه بيدي تفاصيل أكتر بنفس الجودة.</li>
+      <li>سمينا كل cluster على حسب اللي مميزه فعلًا: العمر والعداد والموتور والدفع ونوع الجسم.</li>
+      <li>Hierarchical اشتغل على عينة 5,000 عربية، لأن مصفوفة المسافات للـ 31k عربية كانت هتحتاج حوالي 4GB.</li>
+    </ul></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>الشريحة</th><th>العربيات</th><th>العمر</th><th>العداد</th><th>متوسط السعر*</th></tr></thead>
+    <tbody>
+      <tr><td>recent V6 4wd suv/truck</td><td class="n">12,283</td><td class="n">8</td><td class="n">85,428</td><td class="n">$19,999</td></tr>
+      <tr><td>mid-age 4-cyl fwd car</td><td class="n">8,515</td><td class="n">10</td><td class="n">104,697</td><td class="n">$9,995</td></tr>
+      <tr><td>older high-mileage V6 4wd suv/truck</td><td class="n">7,260</td><td class="n">15</td><td class="n">177,000</td><td class="n">$7,000</td></tr>
+      <tr><td>classic V8 rwd car/truck</td><td class="n">3,734</td><td class="n">24</td><td class="n">109,000</td><td class="n">$8,000</td></tr>
+    </tbody></table></div>
+  <p class="lede">* السعر مدخلش في الـ clustering خالص، ضفناه بعدها بس عشان نفهم كل شريحة.</p>
+</section>
+
+<!-- ============================== 8 -->
+<section class="stage" id="s8">
+  <div class="stage-head"><h2>8 · تجارب الموديلات (E06 – E09)</h2><span class="owner">العضو 4 (E06, E07) · العضو 6 (E08, E09)</span></div>
+  <div class="files">الملفات: <code>notebooks/experiments/E06 … E09</code></div>
+  <div class="tbl"><table>
+    <thead><tr><th>التجربة</th><th>النتيجة</th></tr></thead>
+    <tbody>
+      <tr><td>E06 · Default vs Tuned</td><td id="e06-result">AdaBoost استفاد أكتر واحد: regression RMSE من <span class="num">13,124</span> لـ <span class="num">9,205</span> (−30%)، و F1 من <span class="num">0.713</span> لـ <span class="num">0.750</span>. الشجرة: من <span class="num">10,940</span> لـ <span class="num">9,615</span>، لأن الشجرة الـ default بتحفظ الـ train. Linear و Logistic مفيش فيهم حاجة تتظبط تقريبًا.</td></tr>
+      <tr><td>E07 · Tree vs AdaBoost</td><td id="e07-result">AdaBoost كسب الشجرة الواحدة في المهمتين: RMSE <span class="num">9,205</span> مقابل <span class="num">9,615</span>، و F1 <span class="num">0.750</span> مقابل <span class="num">0.731</span>. بس تدريبه أبطأ حوالي 50 مرة. الشجرات بعمق 3 أحسن من العمق 1. و learning rate كبير في الـ regression بيعمل overfitting بعد حوالي 30 شجرة.</td></tr>
+      <tr><td>E08 · Random vs K-Means++</td><td>K-Means++ أحسن شوية وأثبت: 70% من الـ runs قربت من أحسن حل مقابل 63%، والـ inertia std <span class="num">780</span> مقابل <span class="num">917</span>، وعدد iterations أقل (27 مقابل 31). الفرق صغير مع k=4.</td></tr>
+      <tr><td>E09 · K-Means++ vs Hierarchical</td><td>K-Means++ أحسن silhouette (<span class="num">0.186</span>) من Ward (<span class="num">0.153</span>)، وكمان بيقدر يحدد شريحة لعربية جديدة. الاتنين متفقين بنسبة متوسطة (ARI <span class="num">0.49</span>). والـ linkages التانية طلّعت clusters مش متوازنة.</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ============================== 9 -->
+<section class="stage" id="s9">
+  <div class="stage-head"><h2>9 · التطبيق والـ API والبونص</h2><span class="owner">العضو 7</span></div>
+  <div class="files">الملفات: <code>app/app.py</code><code>api/main.py</code><code>src/inference.py</code><code>src/explain.py</code><code>Dockerfile</code><code>tests/</code></div>
+  <div class="cols">
+    <div class="box did"><h4>اتعمل واتجرب</h4><ul>
+      <li>تطبيق Streamlit فيه 6 صفحات، واتجرب في المتصفح: التوقع اشتغل (F-150 موديل 2018 طلع بـ <span class="num">$24,036</span>، فئة غالية بثقة 84%، شريحة recent V6 4wd)، ومفيش أي errors.</li>
+      <li>Validation بيرفض السنة لو نص أو في المستقبل، والعداد لو سالب أو مستحيل، والماركة لو فاضية، وبيدي warning للفئة الجديدة.</li>
+      <li>REST API فيه <code>/predict</code> و<code>/predict/csv</code> و<code>/models</code> و<code>/health</code>، والتوثيق على <code>/docs</code>.</li>
+      <li><b>31 test</b> كلهم ناجحين (<code>pytest</code>): validation وموديلات و API.</li>
+      <li>SHAP: <code>odometer</code> و<code>car_age</code> أهم حاجتين في الموديلين.</li>
+      <li>ملفات CSV للتجربة: <code>sample_cars.csv</code>، و<code>sample_messy.csv</code> فيه 12 حالة صعبة.</li>
+    </ul></div>
+    <div class="box found"><h4>لسه فاضل</h4><ul>
+      <li>Docker: الملفات جاهزة، بس <b>متجربتش</b>، لأن Docker daemon مش شغال على الجهاز. محتاج <code>sudo systemctl start docker</code> وبعدين <code>docker compose up --build</code>.</li>
+      <li>الفيديو، وتقرير الـ PDF، وأسماء التيم.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ============================== team -->
+<section class="stage" id="team">
+  <div class="stage-head"><h2>تقسيم المشروع على التيم (مقترح)</h2></div>
+  <p>كل واحد مسؤول عن جزء، بس <b>لازم كله يفهم المشروع كله</b>، لأن أسئلة المناقشة هتبقى على المشروع ككل. ودليل الشرح الكامل في <code>docs/project_guide.html</code>.</p>
+  <div class="split">
+    <div class="person"><b>العضو 1 · الداتا</b><span>المصدر والترخيص ومعنى الأعمدة والعينة · نوت بوك 01 · قسم Dataset في التقرير</span></div>
+    <div class="person"><b>العضو 2 · التنضيف والـ Pipeline</b><span>نوت بوك 02 · cleaning.py و preprocessing.py · E01 و E02</span></div>
+    <div class="person"><b>العضو 3 · الـ EDA</b><span>نوت بوك 03 · الـ 13 سؤال والاستنتاجات · الرسومات في التقرير</span></div>
+    <div class="person"><b>العضو 4 · Regression</b><span>نوت بوك 04 · E04 و E06 و E07 (regression)</span></div>
+    <div class="person"><b>العضو 5 · Classification</b><span>نوت بوك 05 · الـ threshold · E03 و E05 و E07 (classification)</span></div>
+    <div class="person"><b>العضو 6 · Clustering</b><span>نوت بوك 06 · E08 و E09 · الـ dendrogram</span></div>
+    <div class="person"><b>العضو 7 · التطبيق والبونص</b><span>Streamlit و API و Docker و SHAP (نوت بوك 07) و tests · الفيديو</span></div>
+  </div>
+</section>
+
+<footer>المصدر: Kaggle، "Used Cars Dataset" (Craigslist) لـ Austin Reese · كل الأرقام دي جاية من نوت بوكات المشروع و <code>reports/results/</code>.</footer>
+</div>

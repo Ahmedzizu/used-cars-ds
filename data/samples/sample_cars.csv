@@ -1,0 +1,26 @@
+year,odometer,manufacturer,model,condition,cylinders,fuel,title_status,transmission,drive,type,paint_color,state,seller_type,lat,long,image_count
+1995.0,74670.0,ford,f-250 xlt 2drextended cab,excellent,other,diesel,,manual,4wd,truck,,in,dealer,29.818192,-95.66823,24
+2017.0,74912.0,subaru,cross trek limited awed,excellent,4 cylinders,gas,clean,automatic,4wd,suv,grey,ca,dealer,33.6295,-117.8684,0
+2018.0,66347.0,mazda,cx-5,good,4 cylinders,gas,clean,automatic,4wd,suv,blue,ny,dealer,44.68184,-75.49158,7
+2014.0,97000.0,ford,escape se,like new,4 cylinders,gas,clean,automatic,,suv,silver,fl,owner,28.5365,-81.5385,19
+2017.0,146888.0,honda,civic ex,like new,4 cylinders,gas,clean,automatic,,sedan,grey,ca,dealer,36.754,-119.673,17
+2001.0,101149.0,nissan,maxima gle,,6 cylinders,gas,clean,automatic,fwd,sedan,custom,wa,dealer,47.691599,-122.344995,24
+2017.0,110160.0,porsche,macan,,6 cylinders,gas,clean,automatic,,suv,blue,co,dealer,38.8459,-104.775,15
+2001.0,101500.0,mercedes-benz,m-class,like new,8 cylinders,gas,clean,automatic,4wd,suv,white,az,owner,32.2978,-111.0221,11
+2021.0,33383.0,ford,escape,,3 cylinders,gas,clean,automatic,fwd,suv,blue,wa,dealer,47.880155,-122.266325,24
+2007.0,65000.0,nissan,versa s sedan,excellent,4 cylinders,gas,clean,automatic,fwd,sedan,grey,nj,owner,40.0293,-74.9497,20
+2015.0,89927.0,nissan,rogue,excellent,4 cylinders,gas,clean,automatic,,suv,,md,owner,39.1208,-76.8435,11
+2011.0,160000.0,ford,f150 supercrew cab,excellent,6 cylinders,gas,clean,automatic,4wd,pickup,silver,ca,owner,38.7346,-121.234,13
+2011.0,218000.0,toyota,tundra,good,8 cylinders,gas,clean,automatic,fwd,pickup,grey,az,owner,33.035944,-111.399994,20
+2020.0,209250.0,ford,transit cargo van,good,6 cylinders,other,clean,automatic,rwd,van,white,wa,dealer,46.585652,-120.47858,12
+2015.0,90772.0,chevrolet,malibu,,4 cylinders,gas,clean,automatic,fwd,sedan,red,co,dealer,40.145921,-105.1025,17
+2017.0,8000.0,ford,f250 super duty,like new,8 cylinders,gas,clean,automatic,4wd,pickup,blue,mn,dealer,45.201127,-93.552017,14
+2012.0,1.0,subaru,outback 2.5i limited awd,,4 cylinders,gas,clean,automatic,4wd,wagon,white,co,dealer,39.7392,-104.9847,24
+2026.0,9450.0,nissan,pathfinder sv,like new,6 cylinders,gas,clean,automatic,fwd,suv,white,fl,owner,26.0671,-80.2723,17
+2021.0,105730.0,chevrolet,silverado 1500,,,gas,clean,automatic,4wd,pickup,custom,ri,dealer,41.66666,-70.300992,20
+2004.0,236812.0,ford,f-350 dually power stroke,,,gas,clean,automatic,rwd,truck,white,or,dealer,45.39143,-122.61377,24
+2019.0,108237.0,ford,transit 150,excellent,6 cylinders,gas,clean,automatic,4wd,van,white,pa,dealer,40.163865,-80.228711,20
+2016.0,104207.0,dodge,journey se,good,4 cylinders,gas,clean,automatic,fwd,other,red,or,dealer,45.488183,-122.579493,16
+1998.0,196000.0,toyota,sienna,good,6 cylinders,gas,clean,automatic,fwd,mini-van,silver,ca,owner,37.3729,-121.856,4
+2016.0,102000.0,ford,explorer police,excellent,6 cylinders,gas,clean,automatic,4wd,suv,blue,mi,dealer,42.4212,-83.1009,16
+2016.0,96702.0,jeep,compass mk49 latitude,like new,4 cylinders,gas,clean,automatic,fwd,suv,white,fl,dealer,25.849858,-80.316943,14

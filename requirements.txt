@@ -1,0 +1,28 @@
+# Core data
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+
+# Machine learning
+scikit-learn==1.10.0
+joblib==1.6.0
+shap==0.54.1
+
+# Visualization
+matplotlib==3.11.2
+plotly==7.2.0
+
+# Application + API
+streamlit==1.68.0
+fastapi==0.168.3
+uvicorn==0.58.0
+python-multipart==0.0.37
+
+# Notebooks
+jupyter==1.1.1
+ipykernel==7.4.0
+nbconvert==7.18.0
+
+# Tests
+pytest==9.2.0
+httpx==0.29.0

@@ -1,0 +1,5 @@
+cluster,segment,cars,median_age,median_odometer,median_cylinders,main_body_group,distinctive_body_group,main_drive,distinctive_drive,main_fuel,distinctive_fuel,body_mix,share_%,median_price (not used in clustering)
+0,recent V6 4wd suv/truck,12283,8.0,85428.0,6.0,suv,truck,4wd,4wd,gas,gas,suv/truck,38.6,19999.0
+1,mid-age 4-cyl fwd car,8515,10.0,104697.0,4.0,car,car,fwd,fwd,gas,gas,car,26.8,9995.0
+2,classic V8 rwd car/truck,3734,24.0,109000.0,8.0,car,truck,rwd,rwd,gas,gas,car/truck,11.7,8000.0
+3,older high-mileage V6 4wd suv/truck,7260,15.0,177000.0,6.0,suv,truck,4wd,4wd,gas,gas,suv/truck,22.8,7000.0

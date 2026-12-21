@@ -1,0 +1,4 @@
+model,default_cv_F1,tuned_cv_F1,tuned_cv_std,tuned_train_F1,best_params,configs_tried,default_cv_time_s,tuning_time_s,refit_time_s
+logistic_regression,0.7823216823964981,0.7823216823964981,0.0036897315265519456,0.7939002533076093,{'C': 1.0},4,13.9,50.8,21.44
+decision_tree_classifier,0.7066926821888435,0.7313369583902294,0.004544091158132901,0.8589760477649987,"{'ccp_alpha': 0.0001, 'max_depth': 20, 'min_samples_leaf': 1}",45,2.5,70.1,2.25
+adaboost_classifier,0.7125611438167605,0.7496678503790954,0.004539991307656134,0.7564964962891338,"{'n_estimators': 150, 'learning_rate': 0.5, 'estimator__max_depth': 3}",8,29.7,492.0,106.22

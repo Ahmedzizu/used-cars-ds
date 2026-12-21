@@ -1,0 +1,20 @@
+{
+  "regressors": [
+    "linear_regression",
+    "decision_tree_regressor",
+    "adaboost_regressor"
+  ],
+  "best_regressor": "adaboost_regressor",
+  "regression_selection_metric": "5-fold CV RMSE (lower is better)",
+  "classifiers": [
+    "logistic_regression",
+    "decision_tree_classifier",
+    "adaboost_classifier"
+  ],
+  "best_classifier": "logistic_regression",
+  "classification_selection_metric": "5-fold CV macro-F1 (higher is better)",
+  "band_thresholds": [
+    8000.0,
+    17700.0
+  ]
+}

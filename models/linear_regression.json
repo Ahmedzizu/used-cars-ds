@@ -1,0 +1,28 @@
+{
+  "task": "regression",
+  "best_params": {
+    "regressor__fit_intercept": false
+  },
+  "cv_RMSE": 9753.354350597972,
+  "test": {
+    "MAE": 4763.189,
+    "MSE": 90634059.618,
+    "RMSE": 9520.192,
+    "R2": 0.632,
+    "cv_RMSE": 9753.354,
+    "fit_time_s": 1.45,
+    "inference_ms_per_1000": 18.23,
+    "size_kb": 44.74
+  },
+  "preprocessing": {
+    "features": "engineered",
+    "num_impute": "median",
+    "cat_impute": "constant",
+    "add_indicator": false,
+    "scaler": "standard",
+    "outliers": "iqr",
+    "pca": null
+  },
+  "trained_rows": 31792,
+  "seed": 42
+}

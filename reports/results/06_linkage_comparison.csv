@@ -1,0 +1,5 @@
+linkage,silhouette,davies_bouldin,calinski_harabasz,largest_cluster_%,smallest_cluster_size
+ward,0.115,1.979,792.854,41.12,782
+complete,0.312,0.866,99.888,99.24,6
+average,0.366,0.856,93.794,99.38,5
+single,0.735,0.362,58.12,99.9,1

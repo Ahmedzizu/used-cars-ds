@@ -1,0 +1,91 @@
+{
+  "k": 4,
+  "features_num": [
+    "car_age",
+    "odometer",
+    "cylinders_num"
+  ],
+  "features_cat": [
+    "body_group",
+    "fuel",
+    "drive"
+  ],
+  "cluster_names": {
+    "0": "recent V6 4wd suv/truck",
+    "1": "mid-age 4-cyl fwd car",
+    "2": "classic V8 rwd car/truck",
+    "3": "older high-mileage V6 4wd suv/truck"
+  },
+  "silhouette_6k": 0.1856057338616824,
+  "seed": 42,
+  "profiles": [
+    {
+      "cluster": 0,
+      "segment": "recent V6 4wd suv/truck",
+      "cars": 12283,
+      "median_age": 8.0,
+      "median_odometer": 85428.0,
+      "median_cylinders": 6.0,
+      "main_body_group": "suv",
+      "distinctive_body_group": "truck",
+      "main_drive": "4wd",
+      "distinctive_drive": "4wd",
+      "main_fuel": "gas",
+      "distinctive_fuel": "gas",
+      "body_mix": "suv/truck",
+      "share_%": 38.6,
+      "median_price (not used in clustering)": 19999.0
+    },
+    {
+      "cluster": 1,
+      "segment": "mid-age 4-cyl fwd car",
+      "cars": 8515,
+      "median_age": 10.0,
+      "median_odometer": 104697.0,
+      "median_cylinders": 4.0,
+      "main_body_group": "car",
+      "distinctive_body_group": "car",
+      "main_drive": "fwd",
+      "distinctive_drive": "fwd",
+      "main_fuel": "gas",
+      "distinctive_fuel": "gas",
+      "body_mix": "car",
+      "share_%": 26.8,
+      "median_price (not used in clustering)": 9995.0
+    },
+    {
+      "cluster": 2,
+      "segment": "classic V8 rwd car/truck",
+      "cars": 3734,
+      "median_age": 24.0,
+      "median_odometer": 109000.0,
+      "median_cylinders": 8.0,
+      "main_body_group": "car",
+      "distinctive_body_group": "truck",
+      "main_drive": "rwd",
+      "distinctive_drive": "rwd",
+      "main_fuel": "gas",
+      "distinctive_fuel": "gas",
+      "body_mix": "car/truck",
+      "share_%": 11.7,
+      "median_price (not used in clustering)": 8000.0
+    },
+    {
+      "cluster": 3,
+      "segment": "older high-mileage V6 4wd suv/truck",
+      "cars": 7260,
+      "median_age": 15.0,
+      "median_odometer": 177000.0,
+      "median_cylinders": 6.0,
+      "main_body_group": "suv",
+      "distinctive_body_group": "truck",
+      "main_drive": "4wd",
+      "distinctive_drive": "4wd",
+      "main_fuel": "gas",
+      "distinctive_fuel": "gas",
+      "body_mix": "suv/truck",
+      "share_%": 22.8,
+      "median_price (not used in clustering)": 7000.0
+    }
+  ]
+}

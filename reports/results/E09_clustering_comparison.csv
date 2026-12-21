@@ -1,0 +1,6 @@
+method,silhouette,davies_bouldin,calinski_harabasz,time_s,largest_cluster_%,smallest_cluster,can_predict_new_cars
+K-Means++,0.186,1.782,1003.748,6.387,38.88,632,True
+Agglomerative (ward),0.153,1.931,780.706,1.576,45.88,592,False
+Agglomerative (complete),0.096,1.718,318.995,1.497,58.5,6,False
+Agglomerative (average),0.369,0.733,95.494,2.033,99.5,1,False
+Agglomerative (single),0.77,0.571,75.167,0.886,99.88,1,False
