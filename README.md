@@ -113,6 +113,9 @@ streamlit run app/app.py            # -> http://localhost:8501
 Pages: Overview · Explore data · Predict one car (with SHAP explanation) · Batch prediction (CSV upload + download) ·
 Market segments · Models & experiments (incl. threshold explorer).
 
+Direct links for a demo: `?page=predict&demo=1` (predicts the example car) and `?page=batch&demo=1`
+(runs `data/samples/sample_messy.csv`). Other pages: `?page=explore`, `?page=segments`, `?page=models`.
+
 ## 6. REST API
 
 ```bash
@@ -146,8 +149,17 @@ Clustering: K-Means++ with k = 4 segments (silhouette ≈ 0.19 — car specifica
 Ward linkage is the only balanced hierarchical alternative (silhouette 0.153 on the same 5,000 cars).
 Full analysis: `notebooks/`, experiment tables: `reports/results/`, team documentation: `docs/`.
 
+**Technical report:** [`reports/report.pdf`](reports/report.pdf) (source: `reports/report.html`; charts exported with
+`python scripts/export_report_figures.py`).
+
 ## 9. Team
 
 | Student Name | Section | Student Code | Grade |
 |---|---|---|---|
-| _to be filled_ | | | |
+| Abdelrahman Mohamed Mahmoud Elsayed | | | |
+| Ammar Tarek Salama Mohamed | | | |
+| Ammar Yasser Anwar Hamed | | | |
+| Ali Abdeltawab Abdelrahman Suleiman | | | |
+| Ahmed Abdellatif Abdelaziz | | | |
+| Ibrahim Ashraf Ibrahim | | | |
+| Ahmed Mohamed Ibrahim Mohamed | | | |

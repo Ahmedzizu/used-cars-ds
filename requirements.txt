@@ -23,6 +23,9 @@ jupyter==1.1.1
 ipykernel==7.4.0
 nbconvert==7.18.0
 
+# Report figures (PNG export of Plotly charts, needs Chrome/Chromium)
+kaleido==1.5.2
+
 # Tests
 pytest==9.2.0
 httpx==0.29.0

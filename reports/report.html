@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Used Car Price Intelligence — Technical Report</title>
+<style>
+/* Print layout: A4, cover page, one major section per page start, figures sized to fit. */
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+:root { --ink: #18202c; --muted: #5a6575; --line: #d5dce4; --accent: #1f4f8f; --soft: #eef3fa; --ok: #e6f4ec; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-size: 10.4pt; line-height: 1.5; margin: 0; }
+h1, h2, h3 { font-family: "Space Grotesk", "Inter", "Segoe UI", Arial, sans-serif; line-height: 1.25; margin: 0; }
+h2 { font-size: 17pt; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 4px; margin: 0 0 10px; }
+h3 { font-size: 12pt; margin: 14px 0 6px; }
+p { margin: 0 0 7px; text-align: justify; }
+ul, ol { margin: 0 0 8px; padding-left: 20px; }
+li { margin-bottom: 2px; }
+code { font-family: "JetBrains Mono", Consolas, "Courier New", monospace; font-size: 8.8pt; background: #f1f4f8; padding: 0 3px; border-radius: 3px; }
+pre { font-family: "JetBrains Mono", Consolas, "Courier New", monospace; font-size: 8.3pt; background: #f1f4f8; padding: 8px 10px; border-radius: 4px; white-space: pre-wrap; margin: 0 0 8px; }
+table { border-collapse: collapse; width: 99.6%; margin: 4px 0 10px; font-size: 9pt; page-break-inside: avoid; }
+h2, h3 { break-after: avoid; page-break-after: avoid; }
+th, td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: var(--soft); font-weight: 600; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.win td { background: var(--ok); }
+figure { margin: 6px 0 12px; page-break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 92mm; border: 1px solid var(--line); }
+figure.tall img { max-height: 228mm; }
+figure.half { display: inline-block; width: 49%; vertical-align: top; margin: 4px 0 10px; }
+figure.half img { max-height: 62mm; }
+figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 3px; }
+.section { page-break-before: always; }
+.note { background: var(--soft); border-left: 3px solid var(--accent); padding: 6px 10px; margin: 6px 0 10px; font-size: 9.6pt; page-break-inside: avoid; }
+.decision { background: var(--ok); border-left: 3px solid #2e8b57; padding: 5px 10px; margin: 4px 0 10px; font-size: 9.6pt; page-break-inside: avoid; }
+/* cover */
+.cover { height: 260mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .uni { text-align: center; }
+.cover .uni b { font-size: 15pt; display: block; }
+.cover .uni span { color: var(--muted); display: block; font-size: 11pt; }
+.cover .title { text-align: center; }
+.cover .title .course { font-size: 11pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cover .title h1 { font-size: 28pt; color: var(--accent); margin: 8px 0 6px; }
+.cover .title p { text-align: center; font-size: 12pt; color: var(--muted); margin: 0; }
+.cover table { font-size: 10.5pt; }
+.cover table td { height: 9mm; vertical-align: middle; }
+.cover .meta { text-align: center; color: var(--muted); font-size: 10pt; }
+.toc ol { columns: 2; font-size: 10.5pt; }
+</style>
+</head>
+<body>
+
+<!-- ======================================================== COVER -->
+<div class="cover">
+  <div class="uni">
+    <b>Benha University</b>
+    <span>Faculty of Computers &amp; Artificial Intelligence</span>
+    <span>Fourth Year · Scientific Computing Department</span>
+  </div>
+  <div class="title">
+    <div class="course">Data Science · Group Project</div>
+    <h1>Used Car Price Intelligence</h1>
+    <p>An End-to-End Machine Learning System: From Raw Craigslist Listings to Deployment</p>
+    <p style="font-size:10pt;margin-top:6px">Regression · Classification · Clustering · Streamlit Application · REST API</p>
+  </div>
+  <table>
+    <thead><tr><th style="width:5%">#</th><th style="width:47%">Student Name</th><th style="width:16%">Section</th><th style="width:18%">Student Code</th><th style="width:14%">Grade</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Abdelrahman Mohamed Mahmoud Elsayed</td><td></td><td></td><td></td></tr>
+      <tr><td>2</td><td>Ammar Tarek Salama Mohamed</td><td></td><td></td><td></td></tr>
+      <tr><td>3</td><td>Ammar Yasser Anwar Hamed</td><td></td><td></td><td></td></tr>
+      <tr><td>4</td><td>Ali Abdeltawab Abdelrahman Suleiman</td><td></td><td></td><td></td></tr>
+      <tr><td>5</td><td>Ahmed Abdellatif Abdelaziz</td><td></td><td></td><td></td></tr>
+      <tr><td>6</td><td>Ibrahim Ashraf Ibrahim</td><td></td><td></td><td></td></tr>
+      <tr><td>7</td><td>Ahmed Mohamed Ibrahim Mohamed</td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="meta">Source code: <b>github.com/Ahmedzizu/used-cars-ds</b><br>December 2026</div>
+</div>
+
+<!-- ======================================================== TOC -->
+<div class="section toc">
+  <h2>Contents</h2>
+  <ol>
+    <li>Problem Definition &amp; Objectives</li>
+    <li>Dataset</li>
+    <li>Data Cleaning &amp; Audit</li>
+    <li>Preprocessing Pipeline &amp; Feature Engineering</li>
+    <li>Exploratory Data Analysis</li>
+    <li>Evaluation Protocol</li>
+    <li>Preprocessing Experiments (E01–E05)</li>
+    <li>Regression Models</li>
+    <li>Classification Models</li>
+    <li>Clustering</li>
+    <li>Model Experiments (E06–E09)</li>
+    <li>Summary of Comparisons</li>
+    <li>Application</li>
+    <li>Bonus Challenges</li>
+    <li>Technologies</li>
+    <li>Team Roles</li>
+    <li>Limitations &amp; Future Work</li>
+    <li>Source Code &amp; Reproduction</li>
+  </ol>
+  <h3>Executive summary</h3>
+  <p>We built a reproducible machine-learning system on real Craigslist used-car listings (Kaggle, 295,451 rows × 41 columns). From a 50,000-row random sample, cleaned to 39,741 cars, the system predicts a car's <b>price</b> (regression), its <b>price band</b> — cheap / mid / expensive (classification), and its <b>market segment</b> (clustering). All preprocessing lives in one scikit-learn Pipeline fitted on training data only. Nine controlled experiments (E01–E09) justified every preprocessing and modelling choice using the same 5 cross-validation folds. The best models, selected automatically by cross-validation, are <b>AdaBoost</b> for price (test RMSE $9,334, R² 0.646) and <b>Logistic Regression</b> for price band (test macro-F1 0.785, ROC-AUC 0.918); <b>K-Means++</b> with k = 4 produced interpretable vehicle segments. The trained pipelines are served through a Streamlit application (manual entry, CSV batch prediction with validation and export, model comparison, cluster view) and a documented FastAPI REST API. Bonus work: SHAP explanations, REST API, Docker, automatic model selection and a dynamic decision threshold.</p>
+</div>
+
+<!-- ======================================================== 1 -->
+<div class="section">
+  <h2>1. Problem Definition &amp; Objectives</h2>
+  <p>Used-car prices are hard to judge: the same model can sell for very different prices depending on age, mileage, condition, title status and location. Buyers risk overpaying and sellers risk underpricing. Our system estimates a fair price from the information available in a listing and places the car in the market.</p>
+  <table>
+    <thead><tr><th>Task</th><th>Target</th><th>Question answered</th><th>Algorithms</th></tr></thead>
+    <tbody>
+      <tr><td>Regression</td><td><code>price</code> (USD)</td><td>What is a fair price for this car?</td><td>Linear Regression, Decision Tree, AdaBoost</td></tr>
+      <tr><td>Classification</td><td><code>price_band</code> ∈ {cheap, mid, expensive}</td><td>Is this car cheap, mid-priced or expensive? (with probabilities)</td><td>Logistic Regression, Decision Tree, AdaBoost</td></tr>
+      <tr><td>Clustering</td><td>none (unsupervised)</td><td>Which market segment does this car belong to?</td><td>K-Means / K-Means++, Agglomerative (hierarchical)</td></tr>
+    </tbody>
+  </table>
+  <h3>Intended users and practical value</h3>
+  <ul>
+    <li><b>Buyers:</b> check whether an advertised price is reasonable before negotiating.</li>
+    <li><b>Private sellers:</b> choose a realistic asking price.</li>
+    <li><b>Small dealers:</b> price or screen a whole inventory at once with a CSV upload.</li>
+  </ul>
+  <h3>Prediction time and available features</h3>
+  <p>Predictions are made <b>when a listing is posted</b>. Only fields a seller fills in at that moment are used as inputs (17 columns: year, odometer, manufacturer, model, condition, cylinders, fuel, title status, transmission, drive, body type, paint color, state, seller type, latitude, longitude, number of photos). Anything derived from the price — <code>monthly_payment</code>, the free-text description — is excluded to prevent target leakage. <code>price_band</code> is derived from price, so neither target is ever an input to the other task, and both are excluded from clustering.</p>
+</div>
+
+<!-- ======================================================== 2 -->
+<div class="section">
+  <h2>2. Dataset</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:24%">Source</th><td>Kaggle — <i>Used Cars Dataset</i> by Austin Reese (<code>austinreese/craigslist-carstrucks-data</code>), scraped Craigslist vehicle listings, USA.</td></tr>
+      <tr><th>Version used</th><td>Downloaded 2026-12-21: 295,451 rows × 41 columns, listings posted 30 Sep – 3 Nov 2026 (≈ 5 weeks).</td></tr>
+      <tr><th>Licence / access</th><td>Public Kaggle dataset, used for education. No confidential data. Personal or identifying fields (VIN, URLs, street address, free text) are dropped.</td></tr>
+      <tr><th>Working sample</th><td>Reproducible random sample of 50,000 raw rows (<code>random_state=42</code>), taken <b>before</b> cleaning so the real data-quality problems remain visible. Missing-value percentages in the sample match the full data within ~0.5 points.</td></tr>
+      <tr><th>Variable types</th><td>Numerical (year, odometer, lat, long, image count, price), categorical (manufacturer, model, condition, cylinders, fuel, title status, transmission, drive, type, paint color, state, seller type) and dates (posting date).</td></tr>
+    </tbody>
+  </table>
+  <h3>Feature meanings</h3>
+  <table>
+    <thead><tr><th>Feature</th><th>Meaning</th><th>Feature</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>year</code></td><td>model year</td><td><code>title_status</code></td><td>clean, rebuilt, salvage, lien, missing, parts only</td></tr>
+      <tr><td><code>odometer</code></td><td>mileage in miles</td><td><code>transmission</code></td><td>automatic, manual, other</td></tr>
+      <tr><td><code>manufacturer</code></td><td>brand (42 values)</td><td><code>drive</code></td><td>4wd, fwd, rwd</td></tr>
+      <tr><td><code>model</code></td><td>free-text model name (27,958 values)</td><td><code>type</code></td><td>body type (13 values: SUV, sedan, pickup ...)</td></tr>
+      <tr><td><code>condition</code></td><td>salvage … new (6 values)</td><td><code>paint_color</code></td><td>12 colours</td></tr>
+      <tr><td><code>cylinders</code></td><td>e.g. "6 cylinders"</td><td><code>state</code>, <code>lat</code>, <code>long</code></td><td>location</td></tr>
+      <tr><td><code>fuel</code></td><td>gas, diesel, hybrid, electric, other</td><td><code>seller_type</code></td><td>dealer / owner</td></tr>
+      <tr><td><code>image_count</code></td><td>photos in the ad (0–24)</td><td><code>price</code></td><td>asking price, USD (target)</td></tr>
+    </tbody>
+  </table>
+  <h3>Target definitions</h3>
+  <ul>
+    <li><b>Regression:</b> <code>price</code> in US dollars, valid range $500 – $200,000.</li>
+    <li><b>Classification:</b> <code>price_band</code> cut at the 33rd and 67th percentiles of <b>training</b> prices: cheap ≤ $8,000 &lt; mid ≤ $17,700 &lt; expensive. Classes are balanced by construction (10,669 / 10,526 / 10,597 training cars).</li>
+    <li><b>Clustering:</b> no target; segments are discovered from specifications only.</li>
+  </ul>
+  <h3>Data-quality issues found (notebook 01)</h3>
+  <table>
+    <thead><tr><th>Issue</th><th class="n">Full data</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Price = 0</td><td class="n">10,288</td><td>"call for price" placeholders</td></tr>
+      <tr><td>Maximum price</td><td class="n">1e24</td><td>fake value; the column was stored as text</td></tr>
+      <tr><td>Missing <code>condition</code> / <code>cylinders</code> / <code>paint_color</code> / <code>drive</code></td><td class="n">46% / 27% / 25% / 24%</td><td>optional form fields</td></tr>
+      <tr><td><code>size</code>, <code>county</code> missing</td><td class="n">100%</td><td>empty columns</td></tr>
+      <tr><td>Odometer &gt; 1,000,000 miles</td><td class="n">287</td><td>impossible readings</td></tr>
+      <tr><td>Same car re-posted (same details)</td><td class="n">64,442</td><td>dealer re-posts</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ======================================================== 3 -->
+<div class="section">
+  <h2>3. Data Cleaning &amp; Audit</h2>
+  <p>Cleaning rules are deterministic (they learn nothing from the data) and are therefore applied before the train/test split (<code>src/cleaning.py</code>). Everything that learns from data is applied later, inside the pipeline, on training data only.</p>
+  <table>
+    <thead><tr><th>Step</th><th class="n">Rows before</th><th class="n">Rows after</th><th class="n">Removed</th><th>Justification</th></tr></thead>
+    <tbody>
+      <tr><td>Invalid price</td><td class="n">50,000</td><td class="n">47,819</td><td class="n">2,181</td><td>outside $500–$200,000: $0, $1 and 1e24 are placeholders, not prices</td></tr>
+      <tr><td>Missing / out-of-scope year</td><td class="n">47,819</td><td class="n">46,363</td><td class="n">1,456</td><td>scope = everyday cars from 1980; classics appreciate and form a different market</td></tr>
+      <tr><td>Untrustworthy odometer → missing</td><td class="n">46,363</td><td class="n">46,363</td><td class="n">0</td><td>480 values (&gt;1M miles, ≤0, broken / rolled-over flag) set to missing, row kept</td></tr>
+      <tr><td>Duplicate listing (same details)</td><td class="n">46,363</td><td class="n">43,400</td><td class="n">2,963</td><td>same price, year, make, model, odometer, region</td></tr>
+      <tr><td>Duplicate listing (same VIN)</td><td class="n">43,400</td><td class="n">39,741</td><td class="n">3,659</td><td>same car re-posted with other details</td></tr>
+      <tr><td><b>Total</b></td><td class="n"><b>50,000</b></td><td class="n"><b>39,741</b></td><td class="n"><b>10,259</b></td><td>79% of rows kept</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Why duplicates are removed before splitting:</b> if the same car appeared in both training and test sets, the model could memorise it and the test score would be over-optimistic.</div>
+  <h3>Dropped columns (23)</h3>
+  <ul>
+    <li><b>Leakage:</b> <code>monthly_payment</code> (computed from price), <code>description</code> and <code>title</code> (free text that often contains the price).</li>
+    <li><b>Identifiers / links:</b> <code>id</code>, <code>url</code>, <code>region_url</code>, <code>image_url(s)</code>, <code>VIN</code> (used only for duplicate detection).</li>
+    <li><b>Empty or near-empty:</b> <code>size</code>, <code>county</code> (100%), <code>other_attributes</code> (99%), <code>updated_date</code> (61%).</li>
+    <li><b>Redundant location:</b> <code>address_*</code>, <code>region</code> (384 values) — state and lat/long are kept.</li>
+    <li><b>Used then dropped:</b> <code>odometer_broken</code>, <code>odometer_rolled_over</code>, <code>posting_date</code>, <code>delivery_available</code>.</li>
+  </ul>
+  <figure class="half"><img src="figures/png/02_cleaning_rows_removed.png"><figcaption>Rows removed by each cleaning rule.</figcaption></figure>
+  <figure class="half"><img src="figures/png/02_price_before_after.png"><figcaption>Price before vs after cleaning.</figcaption></figure>
+  <figure><img src="figures/png/02_missing_before_after.png"><figcaption>Missing values per column before vs after cleaning. Cleaning removes rows but fills nothing, so percentages stay similar; filling happens in the pipeline.</figcaption></figure>
+  <p><b>Missingness is not random:</b> 55% of dealer ads leave <code>condition</code> empty versus 15% of private-owner ads (dealer ads are generated from inventory systems). Missingness therefore carries information.</p>
+  <h3>Train / test split</h3>
+  <p>80% training (31,792 cars) and 20% test (7,949 cars), <code>random_state=42</code>, stratified on price quintiles so both sets cover the same price range. The test set is used only once, for the final evaluation.</p>
+</div>
+
+<!-- ======================================================== 4 -->
+<div class="section">
+  <h2>4. Preprocessing Pipeline &amp; Feature Engineering</h2>
+  <p>All learned transformations are part of one scikit-learn <code>Pipeline</code> (<code>src/preprocessing.py</code>). <code>fit</code> learns medians, outlier limits, scaler statistics and category lists from the training data only; the same fitted object is saved with the model and reused for the test set, the app and the API.</p>
+  <pre>raw record (17 columns)
+  → FeatureEngineer        car_age, miles_per_year, cylinders_num, model_base
+  → OutlierCapper (IQR)    limits learned on training data
+  → ColumnTransformer
+       numeric:      median imputation → StandardScaler
+       categorical:  "missing" category → OneHotEncoder (infrequent grouping)
+  → model                  (338 model features)</pre>
+  <h3>Feature engineering</h3>
+  <table>
+    <thead><tr><th>Feature</th><th>Definition</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td><code>car_age</code></td><td>2026 − year</td><td>direct measure of depreciation; strongest single feature</td></tr>
+      <tr><td><code>miles_per_year</code></td><td>odometer / max(age, 1)</td><td>intensity of use</td></tr>
+      <tr><td><code>cylinders_num</code></td><td>"6 cylinders" → 6</td><td>text to an ordered number</td></tr>
+      <tr><td><code>model_base</code></td><td>first token of model, normalised ("F150 XLT" → "f-150")</td><td>7,865 free-text models → 1,434 bases (188 with ≥ 30 cars)</td></tr>
+      <tr><td><code>body_group</code></td><td>13 body types → car / suv / truck / van / other</td><td>used for clustering</td></tr>
+    </tbody>
+  </table>
+  <h3>Choices and justification (each tested in Section 7)</h3>
+  <table>
+    <thead><tr><th>Step</th><th>Choice</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Numeric missing values</td><td>median</td><td>robust to extreme values (one 1M-mile car pulls the mean, not the median); learned medians: odometer 111,583, cylinders 6</td></tr>
+      <tr><td>Categorical missing values</td><td>new category <code>"missing"</code></td><td>the mode of <code>condition</code> is "excellent"; filling 46% of rows with it would be false, and missingness is informative (dealers)</td></tr>
+      <tr><td>Outliers</td><td>IQR capping of numeric inputs</td><td>keeps every valid car but limits the pull of extreme inputs (e.g. odometer capped at 267,300)</td></tr>
+      <tr><td>Scaling</td><td>StandardScaler</td><td>needed by Logistic Regression and K-Means; Min-Max is distorted by extreme values</td></tr>
+      <tr><td>Encoding</td><td>One-Hot, categories with &lt; 30 training rows grouped as "infrequent"</td><td>ordinal codes impose a fake order (CV RMSE 11,640 vs 9,841 for Linear Regression); unseen categories at inference go to "infrequent" instead of crashing</td></tr>
+      <tr><td>Feature selection</td><td>none</td><td>SelectKBest (k = 100) lowered every model's score (E04)</td></tr>
+      <tr><td>Dimensionality reduction</td><td>no PCA for supervised models</td><td>PCA lowered every model's score (E05); used only for 2-D cluster plots</td></tr>
+      <tr><td>Class imbalance</td><td>none needed</td><td>price bands are balanced by construction (≈ 33% each)</td></tr>
+      <tr><td>Target transformation</td><td>log(1 + price) for Linear Regression</td><td>price is right-skewed (skew 2.84 → −0.31 after log) and depreciation is multiplicative</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Leakage prevention, summarised:</b> leaking columns dropped · duplicates removed before splitting · every learned transformation fitted on training folds only · band thresholds from training prices · models selected by cross-validation, never by test score · targets never used as inputs.</div>
+  <figure class="half"><img src="figures/png/02_scaling_odometer.png"><figcaption>Odometer under no scaling, standardization and min-max: same shape, different units.</figcaption></figure>
+  <figure class="half"><img src="figures/png/03_q1_log_price_hist.png"><figcaption>log10(price) is close to symmetric.</figcaption></figure>
+</div>
+
+<!-- ======================================================== 5 -->
+<div class="section">
+  <h2>5. Exploratory Data Analysis</h2>
+  <p>EDA was performed on the <b>training set only</b> (31,792 cars) so that modelling decisions are not influenced by the test set. 13 analytical questions were answered (notebook <code>03_eda</code>); all eight required chart types are used: line, area, histogram, bar, pie, box, scatter and bubble (plus heatmap and map).</p>
+  <table>
+    <thead><tr><th>#</th><th>Question</th><th>Chart</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr><td>Q1</td><td>What does the price distribution look like?</td><td>histogram</td><td>right-skewed (skew 2.84); median $12,000 &lt; mean $16,557; log is symmetric</td></tr>
+      <tr><td>Q2</td><td>How fast do cars lose value?</td><td>line</td><td>$41.5k new → $23k at 5 y → $12k at 10 y; ≈ 10–15% per year, floor ≈ $6k after 15 y</td></tr>
+      <tr><td>Q3</td><td>Which manufacturers dominate?</td><td>bar</td><td>Ford, Chevrolet, Toyota ≈ 37% of listings</td></tr>
+      <tr><td>Q4</td><td>Does condition change the price?</td><td>box</td><td>fair $3k · good $8k · excellent $12k · like new $15k · new $25k</td></tr>
+      <tr><td>Q5</td><td>Which body types are on the market?</td><td>pie</td><td>SUV 33%, sedan 21%, pickup 16%</td></tr>
+      <tr><td>Q6</td><td>How does mileage relate to price?</td><td>scatter</td><td>negative, curved (r = −0.45); trucks stay higher at equal mileage</td></tr>
+      <tr><td>Q7</td><td>How has the fuel mix changed by model year?</td><td>area</td><td>electric/hybrid grow sharply after 2020 (≈ 8% electric for 2023 models)</td></tr>
+      <tr><td>Q8</td><td>Which brands hold value best?</td><td>bubble</td><td>Ram, GMC, Toyota, Ford trucks, Porsche, Tesla; Lexus old but still ≈ $12k</td></tr>
+      <tr><td>Q9</td><td>Do dealers charge more?</td><td>grouped bar</td><td>dealer $14.7k vs owner $7.5k, partly because dealer cars are newer (10 vs 15 y)</td></tr>
+      <tr><td>Q10</td><td>Does title status matter?</td><td>bar</td><td>parts-only / missing title ≈ $2.5k vs clean ≈ $12k</td></tr>
+      <tr><td>Q11</td><td>Where are cars most expensive?</td><td>map</td><td>Alaska, Hawaii, Montana highest; Maryland, Illinois, New Jersey lowest</td></tr>
+      <tr><td>Q12</td><td>Which numeric features move together?</td><td>heatmap</td><td>price vs odometer −0.45, vs age −0.43; age and odometer correlated</td></tr>
+      <tr><td>Q13</td><td>Where are the outliers?</td><td>box</td><td>IQR flags 5.5% (&gt; $43.7k), mostly genuine expensive cars</td></tr>
+    </tbody>
+  </table>
+  <figure class="half"><img src="figures/png/03_q2_depreciation_line.png"><figcaption>Q2 · Median price by age (line).</figcaption></figure>
+  <figure class="half"><img src="figures/png/03_q4_condition_box.png"><figcaption>Q4 · Price by condition (box).</figcaption></figure>
+  <figure class="half"><img src="figures/png/03_q7_fuel_area.png"><figcaption>Q7 · Fuel share by model year (area).</figcaption></figure>
+  <figure class="half"><img src="figures/png/03_q8_brand_bubble.png"><figcaption>Q8 · Brand value: price vs age (bubble).</figcaption></figure>
+  <figure class="half"><img src="figures/png/03_q6_odometer_scatter.png"><figcaption>Q6 · Price vs odometer (scatter).</figcaption></figure>
+  <figure class="half"><img src="figures/png/03_q5_type_pie.png"><figcaption>Q5 · Body types (pie).</figcaption></figure>
+  <figure class="half"><img src="figures/png/03_q1_price_hist.png"><figcaption>Q1 · Price distribution (histogram).</figcaption></figure>
+  <figure class="half"><img src="figures/png/03_q3_manufacturer_bar.png"><figcaption>Q3 · Listings by manufacturer (bar).</figcaption></figure>
+  <figure class="half"><img src="figures/png/03_q12_corr_heatmap.png"><figcaption>Q12 · Correlation heatmap.</figcaption></figure>
+  <figure class="half"><img src="figures/png/03_q11_state_map.png"><figcaption>Q11 · Median price by state (map).</figcaption></figure>
+  <h3>Actionable insights</h3>
+  <ol>
+    <li><b>Age is the main value driver:</b> ≈ 10–15% loss per year for 10 years, then a floor near $6k — budget buyers get most value at 8–12 years.</li>
+    <li><b>Trucks hold value:</b> Ram, GMC, Ford and Toyota pickups are priced well above other brands at the same age.</li>
+    <li><b>Title status is a red flag:</b> parts-only / missing titles are ≈ 80% cheaper; the app highlights such inputs.</li>
+    <li><b>Dealers ask about twice as much as owners</b>, partly because they sell newer cars — compare like with like.</li>
+    <li><b>Electrified cars are rising fast</b> in recent model years — the model needs periodic retraining.</li>
+    <li><b>Location matters:</b> Alaska/Hawaii median prices are ~3–4× Maryland's.</li>
+    <li><b>Missing data is informative:</b> dealers omit condition in 55% of ads — kept as its own category.</li>
+  </ol>
+</div>
+
+<!-- ======================================================== 6 -->
+<div class="section">
+  <h2>6. Evaluation Protocol</h2>
+  <ul>
+    <li><b>Independent test set:</b> 20% (7,949 cars), used once for final evaluation.</li>
+    <li><b>Development data:</b> 5-fold cross-validation on the training set — <code>KFold</code> (regression) and <code>StratifiedKFold</code> (classification), <code>shuffle=True</code>, <code>random_state=42</code>. The <b>same folds</b> are used for every compared variant.</li>
+    <li><b>Controlled comparisons:</b> one factor changes at a time; results reported as mean ± std over folds (<code>src/evaluation.py → cv_compare</code>). Row-removal variants (E02) filter training folds only; validation folds are never modified.</li>
+    <li><b>Tuning:</b> <code>GridSearchCV</code> (Linear/Logistic Regression, Decision Trees) and <code>RandomizedSearchCV</code> with 8 configurations (AdaBoost, ~2 min per fit), both with the same 5 folds.</li>
+    <li><b>Model selection:</b> by CV score (RMSE for regression, macro-F1 for classification), automatically, never by test score.</li>
+    <li><b>Reported:</b> training time, inference time per 1,000 cars, serialized model size, convergence (iterations), seeds.</li>
+  </ul>
+  <table>
+    <thead><tr><th>Task</th><th>Metrics</th></tr></thead>
+    <tbody>
+      <tr><td>Regression</td><td>MAE, MSE, RMSE, R²; predicted-vs-actual and residual plots</td></tr>
+      <tr><td>Classification</td><td>Accuracy, Precision, Recall (sensitivity), F1, Specificity, ROC-AUC (one-vs-rest); confusion matrix. Multiclass averaging: <b>macro</b> (each class weighs equally).</td></tr>
+      <tr><td>Clustering</td><td>Silhouette, Davies–Bouldin, Calinski–Harabasz; cluster sizes, profiles and 2-D PCA visualisation</td></tr>
+    </tbody>
+  </table>
+  <h3>Training mechanics</h3>
+  <p>The studied algorithms are classical scikit-learn models, so there are no epochs or mini-batches (those belong to neural networks). Each model is fitted on the full training fold: Linear Regression by a closed-form least-squares solution; Logistic Regression by the L-BFGS optimiser (final model converged in 181 iterations, limit 3,000); Decision Trees by greedy splitting (final regressor: depth 14, 803 leaves); AdaBoost by sequential boosting rounds (<code>n_estimators</code> = 100 / 150); K-Means by Lloyd iterations (converged in 32 iterations, best of <code>n_init=10</code> starts).</p>
+</div>
+
+<!-- ======================================================== 7 -->
+<div class="section">
+  <h2>7. Preprocessing Experiments (E01–E05)</h2>
+  <p>All numbers are 5-fold CV means on the training set. Linear Regression (log price) and a Decision Tree (depth 14, leaf ≥ 5) were used for regression, Logistic Regression for classification.</p>
+  <h3>E01 · Missing-value treatment</h3>
+  <table>
+    <thead><tr><th>Variant</th><th class="n">Linear Reg RMSE</th><th class="n">Decision Tree RMSE</th></tr></thead>
+    <tbody>
+      <tr><td>A: median + mode</td><td class="n">9,851</td><td class="n">9,926</td></tr>
+      <tr><td>B: mean + mode</td><td class="n">9,857</td><td class="n">9,835</td></tr>
+      <tr class="win"><td>C: median + "missing" category</td><td class="n">9,841</td><td class="n">9,938</td></tr>
+      <tr><td>D: C + missing-indicator columns</td><td class="n">9,836</td><td class="n">9,922</td></tr>
+    </tbody>
+  </table>
+  <div class="decision"><b>Result:</b> all strategies within 1% (fold std ≈ ±460) — the strategy is not a large lever. <b>Chosen: C</b>, best-or-tied for the linear models and the most faithful to the data (no false "excellent" conditions). Dropping incomplete rows was not an option: only 37% of rows are complete.</div>
+  <h3>E02 · Outlier treatment</h3>
+  <table>
+    <thead><tr><th>Variant (training folds only)</th><th class="n">Linear Reg RMSE</th><th class="n">Tree RMSE</th><th class="n">Rows removed / fold</th></tr></thead>
+    <tbody>
+      <tr><td>Keep all valid</td><td class="n">9,841</td><td class="n">9,938</td><td class="n">0</td></tr>
+      <tr><td>Remove price outliers (IQR)</td><td class="n">10,524</td><td class="n">11,152</td><td class="n">1,392</td></tr>
+      <tr><td>Remove price outliers (Z &gt; 3)</td><td class="n">10,207</td><td class="n">10,282</td><td class="n">525</td></tr>
+      <tr class="win"><td>Cap numeric inputs (IQR)</td><td class="n">9,753</td><td class="n">9,942</td><td class="n">0</td></tr>
+      <tr><td>Cap numeric inputs (Z)</td><td class="n">9,804</td><td class="n">9,931</td><td class="n">0</td></tr>
+    </tbody>
+  </table>
+  <div class="decision"><b>Result:</b> removing valid expensive cars hurts (+7% to +12% RMSE); on cars above $43.7k the MAE rose from ≈ $21k to ≈ $35k. <b>Chosen: keep every car, cap numeric inputs with IQR.</b></div>
+  <h3>E03 · Scaling</h3>
+  <table>
+    <thead><tr><th>Variant</th><th class="n">Linear Reg RMSE</th><th class="n">Tree RMSE</th><th class="n">Logistic macro-F1</th><th class="n">Logistic fit time</th><th class="n">Iterations</th></tr></thead>
+    <tbody>
+      <tr><td>No scaling</td><td class="n">10,206</td><td class="n">9,938</td><td class="n">0.682</td><td class="n">186 s</td><td class="n">≥ 1,000 (no conv.)</td></tr>
+      <tr class="win"><td>Standardization</td><td class="n">9,841</td><td class="n">9,938</td><td class="n">0.775</td><td class="n">18 s</td><td class="n">195</td></tr>
+      <tr><td>Min-Max</td><td class="n">9,841</td><td class="n">9,935</td><td class="n">0.769</td><td class="n">20 s</td><td class="n">225</td></tr>
+    </tbody>
+  </table>
+  <div class="decision"><b>Result:</b> trees are unaffected; Linear Regression is numerically ill-conditioned without scaling; Logistic Regression degrades strongly and does not converge. <b>Chosen: StandardScaler.</b></div>
+  <h3>E04 · Original vs engineered vs selected features</h3>
+  <table>
+    <thead><tr><th>Variant</th><th class="n">Linear Reg RMSE</th><th class="n">Tree RMSE</th><th class="n">Logistic F1</th></tr></thead>
+    <tbody>
+      <tr><td>Original columns</td><td class="n">10,195</td><td class="n">9,969</td><td class="n">0.751</td></tr>
+      <tr class="win"><td>Engineered</td><td class="n">9,841</td><td class="n">9,938</td><td class="n">0.775</td></tr>
+      <tr><td>Engineered + SelectKBest (k = 100)</td><td class="n">10,131</td><td class="n">10,013</td><td class="n">0.753</td></tr>
+    </tbody>
+  </table>
+  <h3>E05 · PCA</h3>
+  <table>
+    <thead><tr><th>Variant</th><th class="n">Components</th><th class="n">Linear Reg RMSE</th><th class="n">Tree RMSE</th><th class="n">Logistic F1</th></tr></thead>
+    <tbody>
+      <tr class="win"><td>No PCA</td><td class="n">338 features</td><td class="n">9,841</td><td class="n">9,938</td><td class="n">0.775</td></tr>
+      <tr><td>PCA 95% variance</td><td class="n">103</td><td class="n">10,564</td><td class="n">11,744</td><td class="n">0.755</td></tr>
+      <tr><td>PCA 80% variance</td><td class="n">28</td><td class="n">10,854</td><td class="n">11,511</td><td class="n">0.721</td></tr>
+    </tbody>
+  </table>
+  <div class="decision"><b>Result:</b> engineered features help every model (mainly <code>model_base</code> and <code>car_age</code>); univariate selection and PCA discard information that predicts price. <b>Chosen: engineered features, no selection, no PCA.</b></div>
+  <figure class="half"><img src="figures/png/E02_outliers.png"><figcaption>E02 · Outlier treatments.</figcaption></figure>
+  <figure class="half"><img src="figures/png/E05_pca_variance.png"><figcaption>E05 · Cumulative explained variance.</figcaption></figure>
+</div>
+
+<!-- ======================================================== 8 -->
+<div class="section">
+  <h2>8. Regression Models</h2>
+  <p><b>Linear Regression</b> minimises the sum of squared errors (ordinary least squares) on log(1 + price) through <code>TransformedTargetRegressor</code>, which converts predictions back to dollars. <b>Decision Tree</b> recursively splits on the feature/threshold that most reduces squared error. <b>AdaBoost</b> (AdaBoost.R2) trains trees sequentially, increasing the weight of poorly predicted cars, and combines them by weighted median.</p>
+  <table>
+    <thead><tr><th>Model</th><th>Search</th><th>Best hyper-parameters</th></tr></thead>
+    <tbody>
+      <tr><td>Linear Regression</td><td>Grid, 2 configs</td><td>fit_intercept = False (redundant with one-hot columns)</td></tr>
+      <tr><td>Decision Tree</td><td>Grid, 45 configs (max_depth, min_samples_leaf, ccp_alpha)</td><td>max_depth = 14, min_samples_leaf = 20, ccp_alpha = 0</td></tr>
+      <tr><td>AdaBoost</td><td>Randomized, 8 of 24 configs</td><td>n_estimators = 100, learning_rate = 0.05, base tree depth = 8, loss = linear</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Model</th><th class="n">CV RMSE</th><th class="n">Test MAE</th><th class="n">Test MSE</th><th class="n">Test RMSE</th><th class="n">Test R²</th><th class="n">Fit time</th><th class="n">Inference / 1k</th><th class="n">Size</th></tr></thead>
+    <tbody>
+      <tr class="win"><td>AdaBoost (selected)</td><td class="n">9,205</td><td class="n">5,723</td><td class="n">8.71e7</td><td class="n">9,334</td><td class="n">0.646</td><td class="n">110.4 s</td><td class="n">107 ms</td><td class="n">4.2 MB</td></tr>
+      <tr><td>Decision Tree</td><td class="n">9,615</td><td class="n">5,445</td><td class="n">9.59e7</td><td class="n">9,792</td><td class="n">0.611</td><td class="n">2.1 s</td><td class="n">22 ms</td><td class="n">206 KB</td></tr>
+      <tr><td>Linear Regression</td><td class="n">9,753</td><td class="n">4,763</td><td class="n">9.06e7</td><td class="n">9,520</td><td class="n">0.632</td><td class="n">1.5 s</td><td class="n">18 ms</td><td class="n">45 KB</td></tr>
+    </tbody>
+  </table>
+  <p><b>Interpretation.</b> AdaBoost has the lowest CV and test RMSE and is selected automatically. Linear Regression has the lowest MAE: it is more accurate on typical cars but makes larger errors on expensive ones, which RMSE penalises more. CV and test scores are close, so there is no sign of overfitting to the validation folds. R² ≈ 0.65 reflects information absent from listings (trim, accident history, true condition, negotiation). Median absolute error by band (AdaBoost): cheap $3,521 (77% relative), mid $2,805 (22%), expensive $6,227 (23%).</p>
+  <figure><img src="figures/png/04_pred_vs_actual.png"><figcaption>Predicted vs actual price on the test set (dashed line = perfect prediction).</figcaption></figure>
+  <figure class="half"><img src="figures/png/04_residuals.png"><figcaption>Residuals vs predicted price.</figcaption></figure>
+  <figure class="half"><img src="figures/png/04_lr_coefficients.png"><figcaption>Largest Linear Regression coefficients (log-price scale). car_age: −0.274 per std ⇒ price × 0.76.</figcaption></figure>
+  <h3>Decision tree depth, pruning and overfitting</h3>
+  <p>An unrestricted tree grows 29,724 leaves with training RMSE $156 but validation RMSE $10,940 — strong overfitting. Limiting depth/leaf size or cost-complexity pruning (<code>ccp_alpha</code> = 10⁵ → 231 leaves, validation $10,342) closes much of the gap.</p>
+  <figure class="half"><img src="figures/png/04_tree_depth_curve.png"><figcaption>Training vs validation RMSE by max_depth.</figcaption></figure>
+  <figure class="half"><img src="figures/04_tree_plot.png"><figcaption>Tuned regression tree, first 3 levels.</figcaption></figure>
+</div>
+
+<!-- ======================================================== 9 -->
+<div class="section">
+  <h2>9. Classification Models</h2>
+  <p><b>Logistic Regression</b> (multinomial) computes a linear score per class, converts the scores to probabilities with softmax and minimises log-loss with an L2 penalty controlled by <code>C</code>; the predicted class has the highest probability. Trees and AdaBoost (SAMME, decision-tree base learners) are the classification versions of the models in Section 8.</p>
+  <table>
+    <thead><tr><th>Model</th><th>Best hyper-parameters</th></tr></thead>
+    <tbody>
+      <tr><td>Logistic Regression</td><td>C = 1.0 (grid 0.01–10)</td></tr>
+      <tr><td>Decision Tree</td><td>max_depth = 20, min_samples_leaf = 1, ccp_alpha = 1e-4 (45 configs)</td></tr>
+      <tr><td>AdaBoost</td><td>n_estimators = 150, learning_rate = 0.5, base tree depth = 3 (8 random configs)</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Model</th><th class="n">CV F1</th><th class="n">Accuracy</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th><th class="n">Specificity</th><th class="n">ROC-AUC</th><th class="n">Fit</th><th class="n">Size</th></tr></thead>
+    <tbody>
+      <tr class="win"><td>Logistic Regression (selected)</td><td class="n">0.782</td><td class="n">0.785</td><td class="n">0.786</td><td class="n">0.785</td><td class="n">0.785</td><td class="n">0.893</td><td class="n">0.918</td><td class="n">21 s</td><td class="n">47 KB</td></tr>
+      <tr><td>AdaBoost</td><td class="n">0.750</td><td class="n">0.750</td><td class="n">0.760</td><td class="n">0.750</td><td class="n">0.753</td><td class="n">0.875</td><td class="n">0.895</td><td class="n">106 s</td><td class="n">757 KB</td></tr>
+      <tr><td>Decision Tree</td><td class="n">0.731</td><td class="n">0.745</td><td class="n">0.746</td><td class="n">0.745</td><td class="n">0.745</td><td class="n">0.873</td><td class="n">0.878</td><td class="n">2 s</td><td class="n">238 KB</td></tr>
+    </tbody>
+  </table>
+  <p>All metrics are macro-averaged on the test set. Logistic Regression wins on every metric: price bands change smoothly with age, mileage and model, which a linear score captures well, while trees approximate it with steps and still overfit (train F1 0.86 vs CV 0.73). Errors occur almost only between neighbouring bands; Logistic Regression confuses cheap with expensive in only 118 of 7,949 cars. "mid" is the hardest class.</p>
+  <figure><img src="figures/png/05_confusion_matrices.png"><figcaption>Confusion matrices (test set).</figcaption></figure>
+  <figure class="half"><img src="figures/png/05_roc_curves.png"><figcaption>ROC curves, one-vs-rest (Logistic Regression shown).</figcaption></figure>
+  <figure class="half"><img src="figures/png/05_probabilities.png"><figcaption>Predicted P(expensive) by actual class.</figcaption></figure>
+  <h3>Decision threshold</h3>
+  <p>For the business question "is this car expensive?", the threshold on P(expensive) can move away from the default (argmax ≈ 0.5):</p>
+  <table>
+    <thead><tr><th class="n">Threshold</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">Cars flagged</th><th>Suitable for</th></tr></thead>
+    <tbody>
+      <tr><td class="n">0.3</td><td class="n">0.763</td><td class="n">0.911</td><td class="n">3,180</td><td>buyers who must not miss premium listings</td></tr>
+      <tr><td class="n">0.5</td><td class="n">0.848</td><td class="n">0.822</td><td class="n">2,581</td><td>balanced</td></tr>
+      <tr><td class="n">0.6</td><td class="n">0.882</td><td class="n">0.749</td><td class="n">2,261</td><td>screening where false alarms are costly</td></tr>
+    </tbody>
+  </table>
+  <figure class="half"><img src="figures/png/05_threshold_curve.png"><figcaption>Precision and recall vs threshold.</figcaption></figure>
+  <figure class="half"><img src="figures/05_tree_plot.png"><figcaption>Tuned classification tree, first 3 levels.</figcaption></figure>
+</div>
+
+<!-- ======================================================== 10 -->
+<div class="section">
+  <h2>10. Clustering</h2>
+  <p><b>Features</b> (specifications only; price and price band excluded): <code>car_age</code>, <code>odometer</code>, <code>cylinders_num</code> (standardized) and <code>body_group</code>, <code>fuel</code>, <code>drive</code> (one-hot) — 16 columns. A first attempt with all 13 body types and transmission produced clusters that were all "mostly SUV" (SUVs dominate everywhere), so body types were grouped and transmission (90% automatic) was dropped.</p>
+  <h3>Choosing k</h3>
+  <p>K-Means++ (<code>n_init=10</code>) was run for k = 2…10. The elbow curve bends gradually, so the silhouette (on a fixed 6,000-car subset) decided among k ≥ 3: k = 3 (0.187) and k = 4 (0.186) are tied, and the larger k within 0.01 of the best was chosen for more detailed segments. k was not forced to equal the number of price bands.</p>
+  <figure class="half"><img src="figures/png/06_k_selection.png"><figcaption>Elbow (inertia) and silhouette by k.</figcaption></figure>
+  <figure class="half"><img src="figures/png/06_kmeans_pca_scatter.png"><figcaption>K-Means++ segments on the first two principal components.</figcaption></figure>
+  <table>
+    <thead><tr><th>Segment</th><th class="n">Cars</th><th class="n">Share</th><th class="n">Median age</th><th class="n">Median odometer</th><th class="n">Cylinders</th><th>Main body / drive</th><th class="n">Median price*</th></tr></thead>
+    <tbody>
+      <tr><td>recent V6 4wd suv/truck</td><td class="n">12,283</td><td class="n">38.6%</td><td class="n">8</td><td class="n">85,428</td><td class="n">6</td><td>SUV/truck · 4wd</td><td class="n">$19,999</td></tr>
+      <tr><td>mid-age 4-cyl fwd car</td><td class="n">8,515</td><td class="n">26.8%</td><td class="n">10</td><td class="n">104,697</td><td class="n">4</td><td>car · fwd</td><td class="n">$9,995</td></tr>
+      <tr><td>older high-mileage V6 4wd suv/truck</td><td class="n">7,260</td><td class="n">22.8%</td><td class="n">15</td><td class="n">177,000</td><td class="n">6</td><td>SUV/truck · 4wd</td><td class="n">$7,000</td></tr>
+      <tr><td>classic V8 rwd car/truck</td><td class="n">3,734</td><td class="n">11.7%</td><td class="n">24</td><td class="n">109,000</td><td class="n">8</td><td>car/truck · rwd</td><td class="n">$8,000</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:8.6pt;color:#5a6575">* Price was attached after clustering, for interpretation only.</p>
+  <h3>Hierarchical (agglomerative) clustering</h3>
+  <p>Run on a random 5,000-car subset (seed 42): the full training set would need ≈ 1 billion pairwise distances (~4 GB). Same features and preprocessing.</p>
+  <figure><img src="figures/06_dendrogram.png"><figcaption>Dendrogram, Ward linkage (last 40 merges); dashed line = cut at k = 4.</figcaption></figure>
+  <table>
+    <thead><tr><th>Linkage</th><th class="n">Silhouette</th><th class="n">Davies–Bouldin</th><th class="n">Calinski–Harabasz</th><th class="n">Largest cluster</th><th class="n">Smallest cluster</th></tr></thead>
+    <tbody>
+      <tr class="win"><td>Ward</td><td class="n">0.115</td><td class="n">1.979</td><td class="n">793</td><td class="n">41.1%</td><td class="n">782</td></tr>
+      <tr><td>Complete</td><td class="n">0.312</td><td class="n">0.866</td><td class="n">100</td><td class="n">99.2%</td><td class="n">6</td></tr>
+      <tr><td>Average</td><td class="n">0.366</td><td class="n">0.856</td><td class="n">94</td><td class="n">99.4%</td><td class="n">5</td></tr>
+      <tr><td>Single</td><td class="n">0.735</td><td class="n">0.362</td><td class="n">58</td><td class="n">99.9%</td><td class="n">1</td></tr>
+    </tbody>
+  </table>
+  <p>Single, average and complete linkage chain almost all cars into one cluster and isolate a few unusual cars; their higher silhouette is an artefact of that degenerate split. Only Ward gives balanced, interpretable groups. Cluster quality must be judged together with cluster sizes. The modest silhouette (~0.15–0.19) reflects that car specifications form a continuum rather than separated groups.</p>
+</div>
+
+<!-- ======================================================== 11 -->
+<div class="section">
+  <h2>11. Model Experiments (E06–E09)</h2>
+  <h3>E06 · Default vs tuned hyper-parameters (5-fold CV)</h3>
+  <table>
+    <thead><tr><th>Model</th><th class="n">Default</th><th class="n">Tuned</th><th class="n">Change</th><th class="n">Configs</th><th class="n">Tuning time</th></tr></thead>
+    <tbody>
+      <tr><td>AdaBoost regressor (RMSE)</td><td class="n">13,124</td><td class="n">9,205</td><td class="n">−29.9%</td><td class="n">8</td><td class="n">448 s</td></tr>
+      <tr><td>Decision Tree regressor (RMSE)</td><td class="n">10,940</td><td class="n">9,615</td><td class="n">−12.1%</td><td class="n">45</td><td class="n">76 s</td></tr>
+      <tr><td>Linear Regression (RMSE)</td><td class="n">9,753</td><td class="n">9,753</td><td class="n">0%</td><td class="n">2</td><td class="n">9 s</td></tr>
+      <tr><td>AdaBoost classifier (F1)</td><td class="n">0.713</td><td class="n">0.750</td><td class="n">+5.2%</td><td class="n">8</td><td class="n">492 s</td></tr>
+      <tr><td>Decision Tree classifier (F1)</td><td class="n">0.707</td><td class="n">0.731</td><td class="n">+3.5%</td><td class="n">45</td><td class="n">70 s</td></tr>
+      <tr><td>Logistic Regression (F1)</td><td class="n">0.782</td><td class="n">0.782</td><td class="n">0%</td><td class="n">4</td><td class="n">51 s</td></tr>
+    </tbody>
+  </table>
+  <p>Tree-based models gain most (default trees overfit; default AdaBoost uses too shallow trees and a high learning rate). Linear/Logistic Regression have little to tune.</p>
+  <h3>E07 · Single decision tree vs AdaBoost</h3>
+  <table>
+    <thead><tr><th>Model</th><th class="n">Reg. CV RMSE</th><th class="n">Reg. test RMSE</th><th class="n">Clf. CV F1</th><th class="n">Clf. test F1</th><th class="n">Fit time (reg / clf)</th></tr></thead>
+    <tbody>
+      <tr><td>Single decision tree</td><td class="n">9,615</td><td class="n">9,792</td><td class="n">0.731</td><td class="n">0.745</td><td class="n">2.1 s / 2.3 s</td></tr>
+      <tr class="win"><td>AdaBoost</td><td class="n">9,205</td><td class="n">9,334</td><td class="n">0.750</td><td class="n">0.753</td><td class="n">110 s / 106 s</td></tr>
+    </tbody>
+  </table>
+  <p>AdaBoost wins both tasks at ~50× the training cost. Effect of <code>n_estimators</code> and <code>learning_rate</code> (validation split of the training set): stumps (depth 1) are too weak (best F1 0.728) while depth-3 trees reach 0.754; in regression a learning rate of 1.0 peaks after ~30 trees and then overfits the noisy prices, whereas 0.05 improves steadily (best RMSE ≈ 9,423 at 100 trees).</p>
+  <figure class="half"><img src="figures/png/E07_adaboost_classifier_curves.png"><figcaption>E07 · Classifier: validation F1 vs number of trees.</figcaption></figure>
+  <figure class="half"><img src="figures/png/E07_adaboost_regressor_curves.png"><figcaption>E07 · Regressor: validation RMSE vs number of trees.</figcaption></figure>
+  <h3>E08 · K-Means random vs K-Means++ initialisation (k = 4, n_init = 1, 30 seeds each)</h3>
+  <table>
+    <thead><tr><th>Init</th><th class="n">Mean inertia</th><th class="n">Std inertia</th><th class="n">Mean silhouette</th><th class="n">Mean iterations</th><th class="n">Runs within 1% of best</th></tr></thead>
+    <tbody>
+      <tr class="win"><td>k-means++</td><td class="n">89,357</td><td class="n">780</td><td class="n">0.171</td><td class="n">27.4</td><td class="n">70.0%</td></tr>
+      <tr><td>random</td><td class="n">89,542</td><td class="n">917</td><td class="n">0.170</td><td class="n">30.6</td><td class="n">63.3%</td></tr>
+    </tbody>
+  </table>
+  <p>K-Means++ is slightly better and more stable; the gap is small with only 4 clusters. The final model uses K-Means++ with 10 restarts.</p>
+  <h3>E09 · K-Means++ vs hierarchical (same 5,000 cars, same features, k = 4)</h3>
+  <table>
+    <thead><tr><th>Method</th><th class="n">Silhouette</th><th class="n">Davies–Bouldin</th><th class="n">Calinski–Harabasz</th><th class="n">Time</th><th class="n">Largest cluster</th><th>Predicts new cars</th></tr></thead>
+    <tbody>
+      <tr class="win"><td>K-Means++</td><td class="n">0.186</td><td class="n">1.782</td><td class="n">1,004</td><td class="n">6.4 s</td><td class="n">38.9%</td><td>yes</td></tr>
+      <tr><td>Agglomerative (ward)</td><td class="n">0.153</td><td class="n">1.931</td><td class="n">781</td><td class="n">1.6 s</td><td class="n">45.9%</td><td>no</td></tr>
+      <tr><td>Agglomerative (complete)</td><td class="n">0.096</td><td class="n">1.718</td><td class="n">319</td><td class="n">1.5 s</td><td class="n">58.5%</td><td>no</td></tr>
+      <tr><td>Agglomerative (average)</td><td class="n">0.369</td><td class="n">0.733</td><td class="n">95</td><td class="n">2.0 s</td><td class="n">99.5%</td><td>no</td></tr>
+      <tr><td>Agglomerative (single)</td><td class="n">0.770</td><td class="n">0.571</td><td class="n">75</td><td class="n">0.9 s</td><td class="n">99.9%</td><td>no</td></tr>
+    </tbody>
+  </table>
+  <p>Among balanced segmentations K-Means++ scores best; Ward agrees moderately (ARI 0.49). K-Means++ can assign new cars to a segment and scales linearly, so it is used in the application.</p>
+</div>
+
+<!-- ======================================================== 12 -->
+<div class="section">
+  <h2>12. Summary of Comparisons — Which Is Better?</h2>
+  <table>
+    <thead><tr><th>Comparison</th><th>Winner</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Median vs mean imputation</td><td>tie (median kept)</td><td>&lt; 1% difference (E01)</td></tr>
+      <tr><td>"missing" category vs mode</td><td>"missing"</td><td>best-or-tied for linear models; preserves information (E01)</td></tr>
+      <tr><td>Remove vs cap vs keep outliers</td><td>cap (IQR), keep all rows</td><td>RMSE 9,753 vs 10,524 when removing (E02)</td></tr>
+      <tr><td>No scaling vs Standard vs Min-Max</td><td>Standard</td><td>Logistic F1 0.775 vs 0.682 / 0.769 (E03)</td></tr>
+      <tr><td>One-hot vs ordinal encoding</td><td>One-hot</td><td>Linear RMSE 9,841 vs 11,640 (nb 02)</td></tr>
+      <tr><td>Original vs engineered vs selected features</td><td>Engineered</td><td>all three models (E04)</td></tr>
+      <tr><td>With vs without PCA</td><td>Without</td><td>all three models (E05)</td></tr>
+      <tr><td>Default vs tuned</td><td>Tuned</td><td>AdaBoost −30%, tree −12% RMSE (E06)</td></tr>
+      <tr><td>Single tree vs AdaBoost</td><td>AdaBoost</td><td>both tasks, at 50× training cost (E07)</td></tr>
+      <tr><td>Regression: LR vs Tree vs AdaBoost</td><td>AdaBoost</td><td>lowest CV and test RMSE; LR lowest MAE</td></tr>
+      <tr><td>Classification: LogReg vs Tree vs AdaBoost</td><td>Logistic Regression</td><td>best on every metric (F1 0.785, AUC 0.918)</td></tr>
+      <tr><td>Random vs K-Means++ init</td><td>K-Means++</td><td>more stable, fewer iterations (E08)</td></tr>
+      <tr><td>K-Means++ vs hierarchical</td><td>K-Means++</td><td>best balanced silhouette, predicts new cars (E09)</td></tr>
+      <tr><td>Ward vs complete / average / single</td><td>Ward</td><td>only balanced linkage (nb 06)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ======================================================== 13 -->
+<div class="section">
+  <h2>13. Application</h2>
+  <p>The Streamlit application (<code>app/app.py</code>) lets a non-programmer use the trained system. Workflow: <b>new data → input validation → saved preprocessing pipeline → trained model → prediction / analysis → results</b>. Trained pipelines are loaded from <code>models/*.joblib</code> at start-up; nothing is retrained.</p>
+  <table>
+    <thead><tr><th>Page</th><th>Content</th></tr></thead>
+    <tbody>
+      <tr><td>Overview</td><td>project description, dataset size, selected models, price-band thresholds, prediction workflow</td></tr>
+      <tr><td>Explore data</td><td>filters (manufacturer, body type, year), statistics and interactive charts, all EDA charts</td></tr>
+      <tr><td>Predict one car</td><td>manual entry form, choice of regression and classification model, price, band + probabilities, segment, SHAP explanation</td></tr>
+      <tr><td>Batch prediction (CSV)</td><td>CSV upload (any column order), per-row status/errors/warnings, results export as CSV, sample files</td></tr>
+      <tr><td>Market segments</td><td>segment profiles, PCA view, price by segment, dendrogram, linkage comparison</td></tr>
+      <tr><td>Models &amp; experiments</td><td>model comparison tables and charts, decision-threshold explorer, experiments E01–E09</td></tr>
+    </tbody>
+  </table>
+  <h3>Input validation (<code>src/inference.py</code>)</h3>
+  <ul>
+    <li>Column names are case/space-insensitive, any order; synonyms accepted (make, mileage, lng); unknown columns ignored (including <code>price</code>).</li>
+    <li>Missing optional columns or values → imputed with a warning. Missing <code>year</code>/<code>manufacturer</code> column → clear error.</li>
+    <li>Non-numeric or out-of-range year (outside 1980–2027) or odometer (negative or &gt; 1,000,000) → that row is rejected with a readable message; other rows are still predicted.</li>
+    <li>Unseen categories (e.g. "lada", "neon pink") → warning, mapped to the "infrequent" category. "98,500" is parsed as 98500.</li>
+  </ul>
+  <figure class="tall"><img src="figures/app/app_predict.png"><figcaption>Predict one car: 2018 Ford F-150, 60,000 miles → $24,036 (AdaBoost), expensive 84% (Logistic Regression), segment "recent V6 4wd suv/truck", with SHAP explanation.</figcaption></figure>
+  <figure class="tall"><img src="figures/app/app_batch.png"><figcaption>Batch prediction on <code>sample_messy.csv</code>: 12 rows, 7 predicted, 5 rejected with explicit errors; extra columns ignored and missing columns imputed.</figcaption></figure>
+  <figure class="tall"><img src="figures/app/app_segments.png"><figcaption>Market segments page.</figcaption></figure>
+  <figure class="tall"><img src="figures/app/app_models.png"><figcaption>Models &amp; experiments page.</figcaption></figure>
+  <figure class="tall"><img src="figures/app/app_explore.png"><figcaption>Explore data page.</figcaption></figure>
+</div>
+
+<!-- ======================================================== 14 -->
+<div class="section">
+  <h2>14. Bonus Challenges</h2>
+  <p>Three distinct challenges are claimed (1–3); two further features (4–5) are included as additional evidence.</p>
+  <h3>1 · Explainable AI (SHAP)</h3>
+  <p><b>Purpose:</b> explain individual predictions and global feature effects. <b>Implementation:</b> <code>src/explain.py</code> picks LinearExplainer (linear models), TreeExplainer (decision trees) or PermutationExplainer (AdaBoost) and sums one-hot contributions back to the original feature. <b>Evaluation:</b> both regressors rank <code>odometer</code> and <code>car_age</code> as the two most important features (consistent with EDA). Example (Decision Tree, base value $15,726): a car predicted at $94,720 gets +$24,327 for diesel fuel, +$20,851 for low mileage and +$19,871 for being new; a car predicted at $2,549 gets −$6,471 for its age (20 years). The app shows the explanation for every single prediction. <b>Limitation:</b> SHAP explains the model, not causality; the permutation explainer is slower.</p>
+  <figure class="half"><img src="figures/png/07_shap_global__1.png"><figcaption>Global importance, mean |SHAP| (Decision Tree, USD).</figcaption></figure>
+  <figure class="half"><img src="figures/png/07_shap_dependence_age.png"><figcaption>SHAP dependence of car_age.</figcaption></figure>
+  <h3>2 · REST API integration</h3>
+  <p><b>Implementation:</b> FastAPI (<code>api/main.py</code>), served by uvicorn, using the same <code>CarPricePredictor</code> as the app. Endpoints: <code>GET /health</code>, <code>GET /models</code>, <code>POST /predict</code> (JSON list, optional model choice), <code>POST /predict/csv</code> (CSV in, CSV out). Interactive documentation at <code>/docs</code>. <b>Error handling:</b> schema errors → 422, invalid rows → per-row <code>status: "error"</code> with message, unknown model → 422, empty file → 422, &gt; 10,000 rows → 413. <b>Evidence:</b> 6 automated API tests pass. Real response:</p>
+<pre>POST /predict   [{"year": 2018, "manufacturer": "ford", "model": "f-150", "odometer": 60000}]
+→ {"models": {"regressor": "adaboost_regressor", "classifier": "logistic_regression"},
+   "results": [{"status": "ok", "predicted_price": 24036.0, "predicted_band": "expensive",
+                "prob_cheap": 0.0075, "prob_mid": 0.1236, "prob_expensive": 0.8689,
+                "cluster": 0, "cluster_name": "recent V6 4wd suv/truck", "errors": "", ...}]}</pre>
+  <h3>3 · Docker containerization</h3>
+  <p><b>Implementation:</b> <code>Dockerfile</code> (python:3.12-slim, pinned runtime dependencies in <code>requirements-app.txt</code>, code + trained models + processed data, health check) and <code>docker-compose.yml</code> (service <code>app</code> on port 8501, service <code>api</code> on port 8000). <b>Run:</b> <code>docker compose up --build</code>. <b>Limitation:</b> the image contains trained models; retraining happens outside the container.</p>
+  <h3>4 · Automatic model selection</h3>
+  <p>The training workflow (<code>src/training.py</code>) selects and saves the best regressor (lowest 5-fold CV RMSE) and classifier (highest CV macro-F1) in <code>models/model_summary.json</code>; the app and API use them by default.</p>
+  <h3>5 · Dynamic decision threshold</h3>
+  <p>The "Threshold explorer" lets the user move the threshold on P(expensive) and shows precision, recall, specificity and the confusion matrix on the labelled test set.</p>
+</div>
+
+<!-- ======================================================== 15-16 -->
+<div class="section">
+  <h2>15. Technologies</h2>
+  <table>
+    <thead><tr><th>Area</th><th>Tools</th></tr></thead>
+    <tbody>
+      <tr><td>Language / environment</td><td>Python 3.12, virtual environment, pinned <code>requirements.txt</code></td></tr>
+      <tr><td>Data processing</td><td>pandas 3.1, NumPy 2.5</td></tr>
+      <tr><td>Machine learning</td><td>scikit-learn 1.10 (Pipeline, ColumnTransformer, GridSearchCV, RandomizedSearchCV, models, metrics), SciPy (dendrogram), joblib (model persistence)</td></tr>
+      <tr><td>Visualisation</td><td>Plotly (interactive charts), Matplotlib (tree plots, dendrogram)</td></tr>
+      <tr><td>Explainability</td><td>SHAP 0.54</td></tr>
+      <tr><td>Application</td><td>Streamlit 1.68</td></tr>
+      <tr><td>API</td><td>FastAPI, uvicorn, Pydantic</td></tr>
+      <tr><td>Testing</td><td>pytest (31 tests: validation, models, API)</td></tr>
+      <tr><td>Deployment / tooling</td><td>Docker, Docker Compose, Git &amp; GitHub, Jupyter notebooks, VS Code</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="margin-top:22px">16. Team Roles</h2>
+  <p>Each member led one part of the project and explained it to the rest of the team; every member studied the whole system.</p>
+  <table>
+    <thead><tr><th>Member</th><th>Responsibility</th><th>Main files</th></tr></thead>
+    <tbody>
+      <tr><td>Abdelrahman Mohamed Mahmoud Elsayed</td><td>Data acquisition, dataset documentation, data overview and sampling</td><td>notebook 01, README dataset section</td></tr>
+      <tr><td>Ammar Tarek Salama Mohamed</td><td>Data cleaning, preprocessing pipeline, experiments E01–E02</td><td>notebook 02, <code>src/cleaning.py</code>, <code>src/preprocessing.py</code></td></tr>
+      <tr><td>Ammar Yasser Anwar Hamed</td><td>Exploratory data analysis and insights</td><td>notebook 03</td></tr>
+      <tr><td>Ali Abdeltawab Abdelrahman Suleiman</td><td>Regression models, experiments E04, E06, E07 (regression)</td><td>notebook 04, <code>src/training.py</code></td></tr>
+      <tr><td>Ahmed Abdellatif Abdelaziz</td><td>Classification models, decision threshold, experiments E03, E05, E07 (classification)</td><td>notebook 05, <code>src/evaluation.py</code></td></tr>
+      <tr><td>Ibrahim Ashraf Ibrahim</td><td>Clustering, experiments E08–E09</td><td>notebook 06, <code>src/clustering.py</code></td></tr>
+      <tr><td>Ahmed Mohamed Ibrahim Mohamed</td><td>Application, REST API, Docker, SHAP, tests</td><td><code>app/</code>, <code>api/</code>, notebook 07, <code>tests/</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ======================================================== 17-18 -->
+<div class="section">
+  <h2>17. Limitations &amp; Future Work</h2>
+  <ul>
+    <li><b>Asking prices, not sale prices:</b> Craigslist prices are noisy and negotiable; R² ≈ 0.65 reflects information missing from listings (trim, accident history, true condition).</li>
+    <li><b>Short period and single market:</b> ~5 weeks of US listings; prices and the fuel mix drift (electrified cars are rising), so periodic retraining is required.</li>
+    <li><b>Inconsistent fields:</b> dealers fill optional fields irregularly (e.g. "salvage" condition with high prices).</li>
+    <li><b>Scope:</b> cars from 1980 onwards, $500–$200,000.</li>
+    <li><b>Sample:</b> 50,000 of 295,451 rows were used for computational reasons.</li>
+    <li><b>Clusters:</b> modest separation (silhouette ≈ 0.19); segments are useful descriptions of a continuum.</li>
+    <li><b>Independent models:</b> the price and band models are trained separately, so for borderline cars their outputs can disagree slightly (e.g. a predicted price just below a band threshold with the band model voting one band higher).</li>
+    <li><b>Future work:</b> train on the full dataset, add text features from descriptions (without leaking the price), data-drift monitoring and scheduled retraining, cloud deployment.</li>
+  </ul>
+
+  <h2 style="margin-top:22px">18. Source Code &amp; Reproduction</h2>
+  <p><b>Repository:</b> https://github.com/Ahmedzizu/used-cars-ds (public). The repository includes the code, notebooks with outputs, trained models, processed data, sample CSV inputs (<code>data/samples/</code>, including an edge-case file), tests and documentation. The raw 1.1 GB CSV is downloaded separately (instructions in <code>README.md</code>).</p>
+<pre>git clone https://github.com/Ahmedzizu/used-cars-ds.git && cd used-cars-ds
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app/app.py              # application   → http://localhost:8501
+uvicorn api.main:app --port 8000      # REST API      → http://localhost:8000/docs
+pytest -q                             # 31 tests
+docker compose up --build             # both services in Docker</pre>
+  <p><b>Reproducibility:</b> all randomness uses seed 42 (sampling, split, CV folds, models). Re-running the notebooks in order (01 → 02 → 03 → E01–E05 → 04 → 05 → 06 → E06–E09 → 07) reproduces the saved models and results; the application loads the saved models without retraining.</p>
+  <table>
+    <thead><tr><th>Item</th><th>Location</th></tr></thead>
+    <tbody>
+      <tr><td>Configuration (paths, seed, ranges, column groups)</td><td><code>src/config.py</code></td></tr>
+      <tr><td>Final preprocessing configuration</td><td><code>src/training.py → FINAL_PREPROCESSING</code></td></tr>
+      <tr><td>Hyper-parameter grids</td><td><code>src/models.py → PARAM_GRIDS</code></td></tr>
+      <tr><td>Experiment result tables</td><td><code>reports/results/*.csv</code></td></tr>
+      <tr><td>Model metadata (parameters, CV and test scores)</td><td><code>models/*.json</code></td></tr>
+      <tr><td>Interactive charts</td><td><code>reports/figures/*.html</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>

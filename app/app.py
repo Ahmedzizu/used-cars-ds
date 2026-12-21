@@ -186,6 +186,7 @@ def page_predict():
         seller = c3.selectbox("Seller type", opts("seller_type"))
         image_count = c3.slider("Photos in the ad", 0, 24, 12)
         go_ = st.form_submit_button("Predict", type="primary", use_container_width=True)
+    go_ = go_ or st.query_params.get("demo") == "1"     # demo link: predict the pre-filled example car
     if not go_:
         return
     nz = lambda v: None if v == "(unknown)" else v  # noqa: E731
@@ -245,6 +246,9 @@ Columns can be in any order; unknown columns are ignored; empty cells are impute
             col.download_button(f"⬇ {s.name}", s.read_bytes(), s.name, "text/csv")
     reg, clf = model_pickers("batch")
     up = st.file_uploader("CSV file", type=["csv"])
+    if up is None and st.query_params.get("demo") == "1" and (C.SAMPLES_DIR / "sample_messy.csv").exists():
+        up = C.SAMPLES_DIR / "sample_messy.csv"           # demo link: run the messy sample file directly
+        st.info("Demo mode: showing results for data/samples/sample_messy.csv")
     if up is None:
         return
     try:
@@ -420,6 +424,9 @@ if not models_ready():
     st.stop()
 with st.sidebar:
     st.markdown("## 🚗 Used Car Price Intelligence")
-    page = st.radio("Go to", list(PAGES), label_visibility="collapsed")
+    # A page can also be opened from a link, e.g. ?page=predict  (overview, explore, predict, batch, segments, models)
+    slugs = dict(zip(["overview", "explore", "predict", "batch", "segments", "models"], PAGES))
+    start = list(PAGES).index(slugs.get(st.query_params.get("page", ""), "Overview"))
+    page = st.radio("Go to", list(PAGES), index=start, label_visibility="collapsed")
     st.divider()
 PAGES[page]()
