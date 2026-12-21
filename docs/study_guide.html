@@ -1,0 +1,684 @@
+<title>مذاكرة مشروع العربيات المستعملة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a study book. Sticky chapter rail on wide screens, one readable column, each step answers "what / why / numbers / exam question". */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --ink: #18202c; --muted: #5a6575; --line: #dde3ea;
+  --accent: #1f5fa8; --accent-soft: #e7eef9; --why: #6b3fa0; --why-bg: #f2ecfa;
+  --warn: #b45309; --warn-bg: #fff4e5; --ok: #1d7a4f; --ok-bg: #e8f6ee; --code-bg: #eef2f6;
+  --f-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161d; --surface: #181f28; --ink: #e6ebf1; --muted: #9aa6b5; --line: #2a3441;
+  --accent: #7fb0ec; --accent-soft: #1b2738; --why: #c4a6ee; --why-bg: #251d33;
+  --warn: #f0a54a; --warn-bg: #2e2416; --ok: #5cc995; --ok-bg: #15291f; --code-bg: #212a35; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #181f28; --ink: #e6ebf1; --muted: #9aa6b5; --line: #2a3441;
+  --accent: #7fb0ec; --accent-soft: #1b2738; --why: #c4a6ee; --why-bg: #251d33;
+  --warn: #f0a54a; --warn-bg: #2e2416; --ok: #5cc995; --ok-bg: #15291f; --code-bg: #212a35; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { direction: rtl; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16.5px; line-height: 1.85;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2rem 5rem; }
+.layout { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 2.75rem; align-items: start; }
+@media (max-width: 880px) { .layout { grid-template-columns: minmax(0, 1fr); } .rail { position: static !important; max-height: none !important; } }
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); max-height: calc(100vh - 2rem); overflow-y: auto; display: grid; gap: .1rem; font-size: .88rem; padding-inline-end: .25rem; }
+.rail b { font-family: var(--f-display); margin-bottom: .35rem; }
+.rail a { color: var(--muted); text-decoration: none; padding: .18rem .6rem; border-radius: 6px; }
+.rail a:hover, .rail a:focus-visible { color: var(--accent); background: var(--accent-soft); outline: none; }
+.rail .grp { margin-top: .6rem; font-size: .76rem; letter-spacing: .04em; color: var(--muted); padding-inline-start: .6rem; }
+main { display: grid; gap: 3.25rem; min-width: 0; }
+h1, h2, h3, h4 { font-family: var(--f-display); text-wrap: balance; line-height: 1.35; margin: 0; }
+h1 { font-size: clamp(1.9rem, 4.6vw, 2.7rem); }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.1rem; }
+h4 { font-size: .95rem; }
+section { display: grid; gap: 1.05rem; min-width: 0; scroll-margin-top: 1rem; }
+.step-no { font-family: var(--f-mono); font-size: .8rem; color: var(--accent); letter-spacing: .05em; }
+p { margin: 0; max-width: 72ch; }
+ul, ol { margin: 0; padding-inline-start: 1.35rem; display: grid; gap: .4rem; max-width: 72ch; }
+code { font-family: var(--f-mono); font-size: .85em; background: var(--code-bg); padding: .1em .35em; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+pre { font-family: var(--f-mono); font-size: .83rem; background: var(--code-bg); padding: 1rem 1.1rem; border-radius: 8px; overflow-x: auto; direction: ltr; text-align: left; margin: 0; line-height: 1.6; }
+.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.lede { color: var(--muted); font-size: 1.06rem; }
+.file { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; font-size: .86rem; color: var(--muted); }
+.box { border-radius: 10px; padding: 1rem 1.2rem; display: grid; gap: .5rem; min-width: 0; }
+.box > h4 { font-size: .92rem; }
+.why { background: var(--why-bg); } .why > h4 { color: var(--why); }
+.info { background: var(--accent-soft); } .info > h4 { color: var(--accent); }
+.warn { background: var(--warn-bg); } .warn > h4 { color: var(--warn); }
+.ok { background: var(--ok-bg); } .ok > h4 { color: var(--ok); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; }
+.flow { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .88rem; }
+.flow span { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .3rem .65rem; }
+.flow i { color: var(--muted); font-style: normal; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; background: var(--surface); }
+th, td { text-align: start; padding: .5rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: .82rem; }
+td.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; direction: ltr; text-align: end; white-space: nowrap; }
+tr.win td { background: var(--ok-bg); }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .75rem 1.1rem; }
+details[open] { border-color: var(--accent); }
+summary { cursor: pointer; font-weight: 500; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+details > :not(summary) { margin-top: .6rem; }
+.journey { display: grid; gap: .6rem; counter-reset: j; }
+.journey > div { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: .75rem; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .75rem .9rem; }
+.journey > div::before { counter-increment: j; content: counter(j); font-family: var(--f-mono); color: var(--accent); background: var(--accent-soft); border-radius: 50%; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; font-size: .9rem; }
+.journey p { max-width: none; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 0; }
+a { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="layout" dir="rtl" lang="ar">
+<nav class="rail" aria-label="فهرس المذاكرة">
+  <b>فهرس المذاكرة</b>
+  <a href="#big">المشروع في دقيقة</a>
+  <a href="#files">كل ملف بيعمل إيه</a>
+  <span class="grp">الداتا</span>
+  <a href="#s1">1 · فهم الداتا</a>
+  <a href="#s2">2 · التنضيف</a>
+  <a href="#s3">3 · التقسيم وفئات السعر</a>
+  <a href="#s4">4 · Features جديدة</a>
+  <a href="#s5">5 · الـ Pipeline</a>
+  <a href="#s6">6 · الـ EDA</a>
+  <span class="grp">التجارب والتدريب</span>
+  <a href="#s7">7 · إزاي بنقارن</a>
+  <a href="#s8">8 · تجارب E01–E05</a>
+  <a href="#s9">9 · فين الـ epochs؟</a>
+  <a href="#s10">10 · Regression</a>
+  <a href="#s11">11 · Classification</a>
+  <a href="#s12">12 · Clustering</a>
+  <a href="#s13">13 · تجارب E06–E09</a>
+  <span class="grp">التطبيق</span>
+  <a href="#s14">14 · رحلة عربية واحدة</a>
+  <a href="#s15">15 · تطبيق Streamlit</a>
+  <a href="#s16">16 · الـ API</a>
+  <a href="#s17">17 · البونص: SHAP و Docker</a>
+  <a href="#s18">18 · الـ Tests</a>
+  <a href="#s19">19 · تشغيل كل حاجة</a>
+  <a href="#s20">20 · حدود المشروع</a>
+  <a href="#qa">أسئلة المناقشة</a>
+</nav>
+
+<main>
+<header style="display:grid;gap:.7rem">
+  <h1>مذاكرة مشروع العربيات المستعملة</h1>
+  <p class="lede">الصفحة دي بتمشي على المشروع بالترتيب اللي اتعمل بيه. في كل خطوة هتلاقي: الملف، عملنا إيه، <b>ليه</b> اخترنا الطريقة دي ومختارناش التانية، والأرقام اللي طلعت. ولو عايز سؤال المناقشة عن الجزئية دي، هتلاقيه في آخر كل خطوة.</p>
+  <p class="lede">اقراها من فوق لتحت مرة، وبعدها ارجع للجزء بتاعك.</p>
+</header>
+
+<!-- ================================================= BIG PICTURE -->
+<section id="big">
+  <h2>المشروع في دقيقة</h2>
+  <p>عندنا إعلانات عربيات مستعملة من موقع Craigslist الأمريكي. عملنا نظام بياخد بيانات إعلان (الماركة، والسنة، والعداد، والحالة...) ويطلع 3 إجابات:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>السؤال</th><th>اسمه علميًا</th><th>بيطلع إيه</th><th>الموديل اللي كسب</th></tr></thead>
+    <tbody>
+      <tr><td>العربية دي تستاهل كام؟</td><td>Regression</td><td>رقم بالدولار، مثلًا <span class="num">$24,036</span></td><td>AdaBoost</td></tr>
+      <tr><td>رخيصة ولا متوسطة ولا غالية؟</td><td>Classification</td><td>فئة + احتمال كل فئة، مثلًا "غالية 84%"</td><td>Logistic Regression</td></tr>
+      <tr><td>من أنهي نوعية عربيات في السوق؟</td><td>Clustering</td><td>شريحة، مثلًا "SUV/بيك أب حديثة 4wd"</td><td>K-Means++</td></tr>
+    </tbody></table></div>
+  <p>الترتيب اللي اشتغلنا بيه:</p>
+  <div class="flow"><span>نزلنا الداتا وفهمناها</span><i>←</i><span>نضفناها</span><i>←</i><span>قسمناها train/test</span><i>←</i><span>عملنا features جديدة</span><i>←</i><span>بنينا Pipeline</span><i>←</i><span>حللناها (EDA)</span><i>←</i><span>جربنا طرق الـ preprocessing</span><i>←</i><span>دربنا الموديلات</span><i>←</i><span>قارنّا وخترنا</span><i>←</i><span>حفظنا الموديلات</span><i>←</i><span>تطبيق + API</span></div>
+  <div class="box why"><h4>ليه 3 مهام على نفس الداتا؟</h4><p>ده شرط الدكتور: المشروع لازم يغطي regression و classification و clustering. والحل الذكي إننا نستخدم داتا واحدة فيها عمود السعر: السعر نفسه هو الإجابة في الـ regression، وطلّعنا منه الفئة للـ classification، وفي الـ clustering شلنا السعر خالص وسبنا الموديل يقسم العربيات لوحده على حسب مواصفاتها.</p></div>
+</section>
+
+<!-- ================================================= FILES -->
+<section id="files">
+  <h2>كل ملف في المشروع بيعمل إيه</h2>
+  <p>المشروع متقسم لـ 3 أنواع ملفات: <b>نوت بوكات</b> للشرح والتحليل والرسومات، و<b>كود في <code>src/</code></b> بيتستخدم في كل حتة، و<b>التطبيق والـ API</b> اللي المستخدم بيتعامل معاهم.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>الملف</th><th>بيعمل إيه</th></tr></thead>
+    <tbody>
+      <tr><td><code>src/config.py</code></td><td>كل الإعدادات في مكان واحد: المسارات، والـ seed (42)، وحدود السعر والسنة، وأسماء الأعمدة. لو عايز تغير حاجة، بتغيرها هنا بس.</td></tr>
+      <tr><td><code>src/cleaning.py</code></td><td>قواعد التنضيف: شيل الأسعار الوهمية والمكرر والأعمدة اللي ملهاش لازمة. وكمان بيحسب حدود فئات السعر.</td></tr>
+      <tr><td><code>src/data.py</code></td><td>بيقرا العينة وينضفها ويقسمها train/test ويحفظهم. كل النوت بوكات بتنادي عليه.</td></tr>
+      <tr><td><code>src/preprocessing.py</code></td><td>الـ Pipeline: الـ features الجديدة، وقص القيم المتطرفة، وملء الناقص، والـ scaling، والـ one-hot.</td></tr>
+      <tr><td><code>src/models.py</code></td><td>الـ 6 موديلات، والإعدادات اللي بنجربها لكل واحد (الـ grids)، وحفظ وتحميل الموديلات.</td></tr>
+      <tr><td><code>src/training.py</code></td><td>بيدرب كل موديل بالإعدادات الافتراضية، وبعدين يعمل GridSearch، ويختار أحسن إعدادات.</td></tr>
+      <tr><td><code>src/evaluation.py</code></td><td>المقاييس (RMSE و F1...)، ودالة <code>cv_compare</code> اللي كل التجارب ماشية بيها.</td></tr>
+      <tr><td><code>src/clustering.py</code></td><td>features الـ clustering، وبروفايل كل شريحة، وتسمية الشرائح.</td></tr>
+      <tr><td><code>src/inference.py</code></td><td>بيفحص الداتا الجديدة (validation) ويطلع التوقعات. التطبيق والـ API والـ tests بيستخدموه.</td></tr>
+      <tr><td><code>src/explain.py</code></td><td>SHAP: بيشرح ليه الموديل طلّع السعر ده.</td></tr>
+      <tr><td><code>notebooks/01 → 07</code></td><td>المشروع خطوة خطوة بالشرح والرسومات (هنمشي عليهم تحت).</td></tr>
+      <tr><td><code>notebooks/experiments/E01 → E09</code></td><td>التجارب التسعة.</td></tr>
+      <tr><td><code>models/</code></td><td>الموديلات المتدربة. كل ملف <code>.joblib</code> فيه الـ Pipeline والموديل مع بعض، وجنبه <code>.json</code> فيه النتايج والإعدادات.</td></tr>
+      <tr><td><code>app/app.py</code></td><td>تطبيق Streamlit (الواجهة).</td></tr>
+      <tr><td><code>api/main.py</code></td><td>الـ REST API.</td></tr>
+      <tr><td><code>tests/</code></td><td>31 اختبار أوتوماتيك.</td></tr>
+      <tr><td><code>scripts/make_samples.py</code></td><td>بيعمل ملفات CSV للتجربة في <code>data/samples/</code>.</td></tr>
+      <tr><td><code>Dockerfile</code> و <code>docker-compose.yml</code></td><td>تشغيل كل حاجة في Docker.</td></tr>
+      <tr><td><code>reports/results/</code> و <code>reports/figures/</code></td><td>جداول نتايج كل تجربة، والرسومات (HTML تفاعلية + PNG).</td></tr>
+    </tbody></table></div>
+  <div class="box why"><h4>ليه الكود في <code>src/</code> مش جوه النوت بوك؟</h4><p>لأن نفس الكود لازم يشتغل في 3 أماكن: النوت بوك، والتطبيق، والـ API. لو كل واحد كان عنده نسخة، أي تعديل في واحد مش هيوصل للتانيين، والتطبيق ممكن يتصرف مختلف عن اللي اتقاس في النوت بوك. كده في نسخة واحدة بس.</p></div>
+</section>
+
+<!-- ================================================= S1 -->
+<section id="s1">
+  <span class="step-no">STEP 1</span>
+  <h2>فهم الداتا</h2>
+  <div class="file">الملف: <code>notebooks/01_data_overview.ipynb</code></div>
+  <p><b>عملنا إيه:</b> نزلنا الداتا من Kaggle (ملف <code>vehicles.csv</code> حجمه 1.16GB)، وقرأناها وبصينا على كل عمود: نوعه، وفيه قد إيه ناقص، وأمثلة من قيمه.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>لقينا</th><th>الرقم</th><th>معناه إيه</th></tr></thead>
+    <tbody>
+      <tr><td>حجم الداتا</td><td class="n">295,451 × 41</td><td>أكتر بكتير من شرط الدكتور (10,000 × 10)</td></tr>
+      <tr><td>عربيات سعرها 0</td><td class="n">10,288</td><td>إعلانات "كلمني على السعر"، مش أسعار حقيقية</td></tr>
+      <tr><td>أعلى سعر</td><td class="n">1e24</td><td>رقم وهمي. وده سبب إن عمود <code>price</code> اتقرا كنص مش كرقم</td></tr>
+      <tr><td>condition ناقص</td><td class="n">46%</td><td>البائع مكتبهاش</td></tr>
+      <tr><td>نفس العربية متنزلة تاني</td><td class="n">64,442</td><td>المعارض بتنزل الإعلان أكتر من مرة</td></tr>
+      <tr><td>قيم مختلفة في <code>model</code></td><td class="n">27,958</td><td>كل بائع بيكتب الموديل بطريقته</td></tr>
+    </tbody></table></div>
+  <div class="two">
+    <div class="box why"><h4>ليه أخدنا عينة 50 ألف بس؟</h4><p>فيه حاجات تقيلة: التجارب فيها مئات من عمليات التدريب، والـ GridSearch بيدرب كل موديل عشرات المرات، والـ hierarchical clustering محتاج ذاكرة بتكبر بمربع عدد الصفوف. 50 ألف لسه رقم كبير ويمثل الداتا كويس.</p></div>
+    <div class="box why"><h4>ليه العينة من الداتا الخام قبل التنضيف؟</h4><p>عشان المشاكل الحقيقية تفضل جوه العينة، ونقدر نعرض في التقرير "قبل وبعد" ونقول إحنا شلنا كام وليه. لو كنا نضفنا الأول، كان الجزء ده هيضيع.</p></div>
+  </div>
+  <div class="box info"><h4>الـ seed يعني إيه؟</h4><p><code>random_state=42</code> بيخلي الاختيار "العشوائي" يطلع نفس النتيجة كل مرة. فأي حد في التيم يشغل الكود هياخد <b>نفس الـ 50 ألف صف بالظبط</b>، والنتايج هتطلع زي بعض. ده اسمه reproducibility، والدكتور طالبه.</p></div>
+</section>
+
+<!-- ================================================= S2 -->
+<section id="s2">
+  <span class="step-no">STEP 2</span>
+  <h2>التنضيف: شلنا إيه وليه</h2>
+  <div class="file">الملفات: <code>src/cleaning.py</code> · <code>notebooks/02_preprocessing.ipynb</code></div>
+  <div class="tbl"><table>
+    <thead><tr><th>القاعدة</th><th>اتشال</th><th>ليه</th></tr></thead>
+    <tbody>
+      <tr><td>السعر لازم يكون من 500 لـ 200,000 دولار</td><td class="n">2,181</td><td>0 و1 و1e24 مش أسعار. حتى أرخص عربية بتتباع بأكتر من 500 دولار.</td></tr>
+      <tr><td>السنة لازم تكون 1980 أو بعدها</td><td class="n">1,456</td><td>العربيات الكلاسيك سوقها مختلف: سعرها بيزيد مع الزمن، وده هيلخبط الموديل. فحددنا نطاق المشروع.</td></tr>
+      <tr><td>عداد مستحيل ← نمسح الرقم بس</td><td class="n">0 (480 قيمة)</td><td>عداد مليون ميل أو صفر أو عليه علامة "broken". مسحنا الرقم وسبنا العربية، لأن باقي بياناتها كويسة. والـ Pipeline هيملاه بعدين.</td></tr>
+      <tr><td>نفس العربية بنفس التفاصيل</td><td class="n">2,963</td><td>إعلان متكرر</td></tr>
+      <tr><td>نفس رقم الشاسيه (VIN)</td><td class="n">3,659</td><td>نفس العربية نزلت تاني بسعر مختلف</td></tr>
+      <tr><td><b>المجموع</b></td><td class="n"><b>50,000 ← 39,741</b></td><td>فضل 79% من العينة</td></tr>
+    </tbody></table></div>
+  <h3>الأعمدة اللي شلناها</h3>
+  <ul>
+    <li><b><code>monthly_payment</code></b> (القسط الشهري): ده محسوب من السعر نفسه. لو سبناه يبقى بنقول للموديل الإجابة. ده اسمه <b>target leakage</b>.</li>
+    <li><b><code>description</code> و <code>title</code></b>: نص حر، والبائع غالبًا بيكتب السعر جواه. leakage برضه.</li>
+    <li><b>الروابط و <code>id</code> و <code>VIN</code></b>: مجرد معرّفات، ملهاش علاقة بسعر العربية.</li>
+    <li><b><code>size</code> و <code>county</code></b>: فاضيين 100%. و<code>other_attributes</code> فاضي 99%.</li>
+    <li><b>أعمدة العنوان و <code>region</code></b>: تكرار لمعلومة المكان، وعندنا الولاية والإحداثيات.</li>
+  </ul>
+  <div class="two">
+    <div class="box why"><h4>ليه شلنا المكرر قبل ما نقسم؟</h4><p>لو نفس العربية بقت في الـ train والـ test مع بعض، الموديل هيكون "شافها" قبل كده، وهيتوقع سعرها صح عشان حافظها مش عشان فاهم. ساعتها نتيجة الـ test هتطلع أحلى من الحقيقة.</p></div>
+    <div class="box why"><h4>ليه التنضيف ده مسموح قبل التقسيم؟</h4><p>لأنه <b>قواعد ثابتة</b>: "السعر لازم أكبر من 500" مبتتعلمش حاجة من الداتا. لكن "املا الناقص بالمتوسط" بتتعلم من الداتا، وعشان كده دي لازم تتعمل بعد التقسيم ومن الـ train بس.</p></div>
+  </div>
+  <div class="box warn"><h4>فرق مهم جدًا للمناقشة: داتا غلط ولا outlier؟</h4><p>عربية بـ 0 دولار = <b>داتا غلط</b>، ولازم تتشال. بورشه بـ 120 ألف دولار = <b>outlier حقيقي</b>، يعني عربية غالية فعلًا ولازم نسيبها. الدكتور كاتب في الملف: "متشيلش القيم المتطرفة الصحيحة من غير تبرير".</p></div>
+</section>
+
+<!-- ================================================= S3 -->
+<section id="s3">
+  <span class="step-no">STEP 3</span>
+  <h2>التقسيم train/test وفئات السعر</h2>
+  <div class="file">الملف: <code>src/data.py</code></div>
+  <ul>
+    <li><b>80% train</b> (31,792 عربية): الموديل بيتعلم منها، وكل التجارب والـ tuning بيتعملوا عليها.</li>
+    <li><b>20% test</b> (7,949 عربية): محدش بيبص عليها خالص لحد آخر خطوة. بيمثلوا "عربيات جديدة" الموديل عمره ما شافها.</li>
+    <li><b>Stratified:</b> قسمنا السعر لـ 5 شرائح، وخلينا كل شريحة تتقسم 80/20. كده الـ train والـ test فيهم نفس توزيع الأسعار، ومش هيحصل إن الـ test كله عربيات رخيصة بالصدفة.</li>
+  </ul>
+  <h3>فئات السعر اتعملت إزاي؟</h3>
+  <p>أخدنا أسعار الـ <b>train بس</b> وقسمناها 3 أجزاء متساوية في العدد (الـ percentile 33 والـ 67):</p>
+  <div class="tbl"><table>
+    <thead><tr><th>الفئة</th><th>السعر</th><th>عدد في الـ train</th></tr></thead>
+    <tbody>
+      <tr><td>رخيصة (cheap)</td><td class="n">≤ $8,000</td><td class="n">10,669</td></tr>
+      <tr><td>متوسطة (mid)</td><td class="n">$8,000 – $17,700</td><td class="n">10,526</td></tr>
+      <tr><td>غالية (expensive)</td><td class="n">> $17,700</td><td class="n">10,597</td></tr>
+    </tbody></table></div>
+  <div class="two">
+    <div class="box why"><h4>ليه من الـ train بس؟</h4><p>لو حسبنا الحدود من كل الداتا، أسعار الـ test هتكون أثرت عليها. ده leakage صغير، بس القاعدة إن <b>أي حاجة بتتحسب من الداتا، بتتحسب من الـ train بس</b>.</p></div>
+    <div class="box why"><h4>ليه 3 أجزاء متساوية؟</h4><p>عشان الـ classes تبقى متوازنة (حوالي 33% لكل فئة). لو كانت فئة واحدة 80% من الداتا، كان الموديل ممكن يقول عليها دايمًا وياخد 80% accuracy من غير ما يتعلم حاجة. وبالتوازن ده محتجناش SMOTE ولا class weights.</p></div>
+  </div>
+</section>
+
+<!-- ================================================= S4 -->
+<section id="s4">
+  <span class="step-no">STEP 4</span>
+  <h2>Features جديدة (Feature Engineering)</h2>
+  <div class="file">الملف: <code>src/preprocessing.py</code> ← class اسمها <code>FeatureEngineer</code></div>
+  <div class="tbl"><table>
+    <thead><tr><th>الـ Feature</th><th>بتتحسب إزاي</th><th>ليه</th></tr></thead>
+    <tbody>
+      <tr><td><code>car_age</code></td><td>2026 − السنة</td><td>"العربية عندها 8 سنين" أوضح للموديل من "موديل 2018". وطلعت أقوى feature في المشروع كله.</td></tr>
+      <tr><td><code>miles_per_year</code></td><td>العداد ÷ العمر</td><td>بتقول العربية اتسحلت قد إيه. عربية مشيت 100 ألف ميل في 3 سنين غير واحدة مشيتهم في 15 سنة.</td></tr>
+      <tr><td><code>cylinders_num</code></td><td>"6 cylinders" ← 6</td><td>نص بيتحول لرقم، فالموديل يفهم إن 8 أكبر من 4.</td></tr>
+      <tr><td><code>model_base</code></td><td>أول كلمة في الموديل: "F150 XLT" ← "f-150"</td><td>نزّل 7,865 اسم موديل لـ 1,434. ومعرفة إن العربية "F-250" مش "Fiesta" بتفرق جامد في السعر.</td></tr>
+      <tr><td><code>body_group</code></td><td>13 نوع جسم ← car و suv و truck و van و other</td><td>اتعملت للـ clustering بس (هنشرح ليه في الخطوة 12).</td></tr>
+    </tbody></table></div>
+  <p><b>هل فرقت فعلًا؟</b> أيوه. تجربة E04 قارنت الـ features الأصلية بالجديدة، والجديدة كسبت في الـ 3 موديلات (Linear Regression RMSE نزل من 10,195 لـ 9,841).</p>
+</section>
+
+<!-- ================================================= S5 -->
+<section id="s5">
+  <span class="step-no">STEP 5</span>
+  <h2>الـ Pipeline: قلب المشروع</h2>
+  <div class="file">الملف: <code>src/preprocessing.py</code> ← دالة <code>build_pipeline</code></div>
+  <p>الـ Pipeline سلسلة خطوات بتتنفذ ورا بعض على أي داتا داخلة، وآخرها الموديل:</p>
+  <div class="flow"><span>17 عمود خام</span><i>←</i><span>FeatureEngineer</span><i>←</i><span>OutlierCapper</span><i>←</i><span>Imputer</span><i>←</i><span>StandardScaler / OneHot</span><i>←</i><span>338 رقم</span><i>←</i><span>الموديل</span></div>
+  <div class="box why"><h4>ليه Pipeline؟</h4><p>عشان حاجتين: (1) <code>fit</code> بيحصل على الـ train بس، فالمتوسطات والحدود بتتعلم منه بس، و<b>مفيش leakage</b>. (2) بنحفظ الـ Pipeline كله في ملف واحد، فالتطبيق بيعمل في الداتا الجديدة <b>نفس التحويلات بالظبط</b> اللي اتعملت وقت التدريب. ومن غيره ممكن حد ينسى خطوة في التطبيق فالتوقعات تطلع غلط من غير ما حد ياخد باله.</p></div>
+
+  <h3>5.1 · قص القيم المتطرفة (OutlierCapper)</h3>
+  <p>بنحسب من الـ train الحدود بقاعدة IQR: من <code>Q1 − 1.5×IQR</code> لـ <code>Q3 + 1.5×IQR</code>. وأي رقم برا الحدود دي بيتقص عندها، والعربية نفسها بتفضل. مثلًا العداد اتحدد من فوق عند <span class="num">267,300</span> ميل، فعربية عدادها 400 ألف بتدخل للموديل كأنها 267,300.</p>
+  <div class="box why"><h4>ليه قص (cap) مش شيل؟</h4><p>تجربة E02 جربت الاتنين. <b>الشيل بوّظ النتيجة</b>: RMSE زاد من 7% لـ 12%، لأن الموديل مبقاش يشوف عربيات غالية خالص، فلما بتجيله واحدة بيديها سعر أقل بكتير (الغلط على العربيات الغالية زاد من حوالي 21 ألف لـ 35 ألف دولار). <b>القص حسّن</b> Linear Regression شوية (9,841 ← 9,753)، لأن عربية واحدة بمليون ميل مبقتش تسحب الخط المستقيم ناحيتها. والشجرة مبتفرقش معاها.</p></div>
+
+  <h3>5.2 · ملء القيم الناقصة (Imputer): mean ولا median؟ mode ولا "missing"؟</h3>
+  <div class="two">
+    <div class="box info"><h4>الأرقام: اخترنا median</h4><p>الـ <b>mean</b> (المتوسط) بيتأثر بالقيم المتطرفة: لو عندك 9 عربيات عدادهم 100 ألف وواحدة عدادها مليون، المتوسط هيطلع 190 ألف، وده مش بيمثل حد فيهم. أما الـ <b>median</b> (القيمة اللي في النص) فهيطلع 100 ألف. والعداد عندنا فيه قيم متطرفة، فالـ median أأمن. الـ median اللي اتعلمه الـ Pipeline للعداد <span class="num">111,583</span>، وللسلندرات 6.</p></div>
+    <div class="box info"><h4>النصوص: اخترنا فئة "missing"</h4><p>الـ <b>mode</b> (القيمة الأكتر تكرارًا) في <code>condition</code> هو "excellent". لو ملينا بيه، 46% من العربيات هيبقوا "excellent" وهم مش كده. وكمان الـ missing هنا وراه معلومة: المعارض مبتكتبش الحالة في <b>55%</b> من إعلاناتها، والأفراد في 15% بس. فخليناه فئة لوحده اسمها <code>"missing"</code> والموديل يتعلم معناها.</p></div>
+  </div>
+  <div class="box warn"><h4>بصراحة، النتيجة في E01 كانت إيه؟</h4><p>الـ 4 طرق كانوا قريبين جدًا من بعض (الفرق أقل من 1%، وده جوه الـ noise بين الـ folds). يعني اختيار طريقة الملء مكانش هيفرق كتير. اخترنا median + "missing" لأنها كانت الأحسن أو متعادلة مع الأحسن في Linear Regression، وكمان منطقها أصح. <b>لو الدكتور سألك قول كده بالظبط</b>، الأمانة في النتايج نقطة لصالحك.</p></div>
+
+  <h3>5.3 · الـ Scaling: اخترنا StandardScaler</h3>
+  <p>العداد أرقامه حوالي 100,000، والسلندرات حوالي 6. الـ StandardScaler بيحول كل رقم لـ <code>(x − mean) ÷ std</code>، فكل الأعمدة تبقى في نفس المستوى (متوسطها 0 وانحرافها 1). مثلًا عربية عمرها 8 سنين: (8 − 11.9) ÷ 7.0 = <span class="num">−0.56</span>.</p>
+  <div class="box why"><h4>ليه Standard مش Min-Max؟ وليه scaling أصلًا؟</h4><p>Min-Max بيحط الأرقام بين 0 و1، بس بيتأثر جامد بأكبر قيمة: عربية واحدة بمليون ميل بتخلي كل الباقيين قريبين من الصفر. وتجربة E03 وضحت إن Logistic Regression من غير scaling بيبوظ: F1 نزل من 0.775 لـ 0.68، والتدريب بقى أبطأ 10 مرات، ومخلصش حتى بعد 1000 خطوة. الـ Standard كان أحسن شوية من الـ Min-Max (0.775 مقابل 0.769). <b>والشجرة مبتفرقش معاها</b> لأنها بتسأل "أكبر من كذا؟" بس، فوحدة القياس مش مهمة.</p></div>
+
+  <h3>5.4 · الـ Encoding: اخترنا One-Hot</h3>
+  <p>الموديل مبيفهمش كلام، بيفهم أرقام بس. One-Hot بيعمل لكل فئة عمود فيه 0 أو 1: مثلًا عمود <code>manufacturer_ford</code> = 1 لو العربية فورد، و0 لو مش فورد.</p>
+  <div class="two">
+    <div class="box why"><h4>ليه مش Ordinal (رقم لكل فئة)؟</h4><p>Ordinal بيدي audi=0 و bmw=1 و ford=2، والموديل الخطي هيفهم إن فورد "أكبر" من بي إم، وده ملوش معنى. جربناها: Linear RMSE بقى 11,640 بدل 9,841. أما الشجرة فمتأثرتش جامد.</p></div>
+    <div class="box info"><h4>فئة جديدة أو نادرة؟</h4><p>أي فئة ظهرت أقل من 30 مرة في الـ train بتتجمع في عمود واحد اسمه "infrequent"، عشان منعملش 7,000 عمود. ولو جت في التطبيق فئة <b>عمرها ما ظهرت</b> (مثلًا ماركة "lada")، بتروح للعمود ده بدل ما البرنامج يقع.</p></div>
+  </div>
+  <p><b>النتيجة:</b> الـ 17 عمود بيدخلوا، وبيطلع <b>338 رقم</b> هم اللي بيدخلوا الموديل.</p>
+</section>
+
+<!-- ================================================= S6 -->
+<section id="s6">
+  <span class="step-no">STEP 6</span>
+  <h2>التحليل الاستكشافي (EDA)</h2>
+  <div class="file">الملف: <code>notebooks/03_eda.ipynb</code> · الرسومات في <code>reports/figures/03_*.html</code></div>
+  <p>جاوبنا على 13 سؤال، وكل سؤال برسمة. واستخدمنا الـ 8 أنواع رسومات اللي الدكتور طالبهم (line و area و histogram و bar و pie و box و scatter و bubble)، وكمان heatmap و map.</p>
+  <div class="box why"><h4>ليه الـ EDA على الـ train بس؟</h4><p>عشان القرارات اللي بناخدها من الرسومات (زي "ندرب على log السعر") متكونش متأثرة بالـ test. نفس قاعدة الـ leakage.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>اللي لقيناه</th><th>القرار اللي طلع منه</th></tr></thead>
+    <tbody>
+      <tr><td>السعر ملتوي يمين (skew 2.84): عربيات رخيصة كتير وغالية قليل. وبعد log بيبقى متماثل تقريبًا (−0.31).</td><td>Linear Regression هيتدرب على log(السعر)</td></tr>
+      <tr><td>العربية بتخسر 10–15% كل سنة: الجديدة بـ $41.5k، وعندها 5 سنين بـ $23k، وعندها 10 سنين بـ $12k، وبعدها بتثبت حوالين $6k.</td><td>الخسارة <b>نسبة</b> مش مبلغ ثابت، وده سبب تاني للـ log. و<code>car_age</code> feature مهمة.</td></tr>
+      <tr><td>البيك أب (Ram و GMC و Ford و Toyota) بتحافظ على سعرها أكتر.</td><td>الماركة والموديل مهمين ← <code>model_base</code></td></tr>
+      <tr><td>المعارض بتطلب ضعف الأفراد ($14.7k مقابل $7.5k)، بس عربياتهم أحدث.</td><td>نسيب <code>seller_type</code> و<code>car_age</code> الاتنين</td></tr>
+      <tr><td>رخصة "parts only" سعرها حوالي $2.5k والنضيفة حوالي $12k.</td><td><code>title_status</code> مهم</td></tr>
+      <tr><td>ألاسكا وهاواي أغلى ولايات، وميريلاند أرخصهم.</td><td>نسيب الولاية والإحداثيات</td></tr>
+      <tr><td>قاعدة IQR بتعلّم على 5.5% من العربيات إنها "outliers"، بس أغلبها عربيات غالية حقيقية.</td><td>منشيلهاش، وتجربة E02 حسمت ده</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ================================================= S7 -->
+<section id="s7">
+  <span class="step-no">STEP 7</span>
+  <h2>إزاي بنقارن بين طريقتين بعدل؟</h2>
+  <div class="file">الملف: <code>src/evaluation.py</code> ← دالة <code>cv_compare</code></div>
+  <p>عشان نقول "الطريقة دي أحسن"، لازم المقارنة تبقى عادلة. فاتبعنا 3 قواعد:</p>
+  <ol>
+    <li><b>5-Fold Cross-Validation:</b> بنقسم الـ train لـ 5 أجزاء، وكل مرة بندرب على 4 ونختبر على الخامس، يعني بندرب 5 مرات. النتيجة هي المتوسط، وكمان بنحسب الانحراف (±) عشان نعرف الفرق حقيقي ولا صدفة.</li>
+    <li><b>نفس الـ 5 أجزاء لكل الطرق:</b> عشان الفرق يبقى من الطريقة نفسها، مش من حظ التقسيم.</li>
+    <li><b>بنغير حاجة واحدة بس:</b> في E01 بنغير طريقة الملء بس، وكل الباقي ثابت.</li>
+  </ol>
+  <div class="box why"><h4>ليه مش بنستخدم الـ test في المقارنة؟</h4><p>لو اخترنا الطريقة الأحسن على الـ test، يبقى إحنا "ظبطنا" المشروع على الـ test، ونتيجته مبقتش تمثل عربيات جديدة. الـ test بيتستخدم <b>مرة واحدة في الآخر</b> عشان نقول النتيجة النهائية.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>المقياس</th><th>معناه ببساطة</th></tr></thead>
+    <tbody>
+      <tr><td><b>MAE</b></td><td>متوسط الغلط بالدولار. MAE = 5,000 يعني في المتوسط الموديل بيغلط 5,000 دولار.</td></tr>
+      <tr><td><b>RMSE</b></td><td>زي MAE بس بيربّع الغلط الأول، فالغلطات الكبيرة بتتعاقب أكتر. غلطة 20 ألف بتأثر فيه أكتر بكتير من 4 غلطات كل واحدة 5 آلاف.</td></tr>
+      <tr><td><b>MSE</b></td><td>RMSE قبل الجذر. وحدته دولار² فصعب نفهمه، عشان كده بنبص على RMSE.</td></tr>
+      <tr><td><b>R²</b></td><td>الموديل فسّر قد إيه من الاختلاف بين الأسعار. 1 = كله، و0 = زي ما تتوقع المتوسط لكل العربيات. عندنا 0.65.</td></tr>
+      <tr><td><b>Accuracy</b></td><td>نسبة التوقعات الصح.</td></tr>
+      <tr><td><b>Precision</b></td><td>لما الموديل يقول "غالية"، بيبقى صح كام مرة.</td></tr>
+      <tr><td><b>Recall</b></td><td>من العربيات الغالية فعلًا، الموديل مسك كام.</td></tr>
+      <tr><td><b>F1</b></td><td>بيجمع Precision و Recall في رقم واحد.</td></tr>
+      <tr><td><b>Specificity</b></td><td>من العربيات اللي <b>مش</b> غالية، الموديل قال عنها "مش غالية" صح كام مرة.</td></tr>
+      <tr><td><b>ROC-AUC</b></td><td>الموديل بيرتب العربيات صح قد إيه. 0.5 = عشوائي و1 = مثالي. عندنا 0.92.</td></tr>
+      <tr><td><b>macro average</b></td><td>بنحسب المقياس لكل فئة لوحدها وناخد المتوسط، فكل فئة ليها نفس الوزن.</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ================================================= S8 -->
+<section id="s8">
+  <span class="step-no">STEP 8</span>
+  <h2>تجارب الـ Preprocessing (E01 – E05)</h2>
+  <div class="file">الملفات: <code>notebooks/experiments/E01 → E05</code> · النتايج في <code>reports/results/</code></div>
+  <p>دي التجارب اللي حددت شكل الـ Pipeline النهائي. اتعملت <b>قبل</b> تدريب الموديلات النهائية، وكل الأرقام CV على الـ train.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>التجربة</th><th>جربنا إيه</th><th>الأرقام</th><th>اخترنا</th></tr></thead>
+    <tbody>
+      <tr><td>E01 Missing</td><td>median+mode، و mean+mode، و median+"missing"، و + indicators</td><td>RMSE كلهم بين 9,836 و 9,857 (فرق أقل من 1%)</td><td>median + "missing"</td></tr>
+      <tr><td>E02 Outliers</td><td>نسيب الكل، نشيل بـ IQR أو Z، نقص بـ IQR أو Z</td><td>نسيب: 9,841 · نشيل بـ IQR: 10,524 · نقص بـ IQR: <b>9,753</b></td><td>نقص بـ IQR</td></tr>
+      <tr><td>E03 Scaling</td><td>من غير، Standard، Min-Max</td><td>Logistic F1: من غير 0.68 · Standard <b>0.775</b> · MinMax 0.769</td><td>Standard</td></tr>
+      <tr><td>E04 Features</td><td>أصلية، جديدة، جديدة + اختيار أحسن 100</td><td>Linear RMSE: أصلية 10,195 · جديدة <b>9,841</b> · مختارة 10,131</td><td>جديدة من غير اختيار</td></tr>
+      <tr><td>E05 PCA</td><td>من غير، و PCA 95%، و 80%</td><td>Linear RMSE: من غير <b>9,841</b> · 95%: 10,564 · 80%: 10,854</td><td>من غير PCA</td></tr>
+    </tbody></table></div>
+  <div class="two">
+    <div class="box why"><h4>ليه اختيار أحسن 100 feature خسّر؟</h4><p>SelectKBest بيقيّم كل feature <b>لوحدها</b>. وفيه features ضعيفة لوحدها بس بتفرق لما تتجمع مع غيرها (زي ولاية معينة + نوع معين). فلما شلناها، النتيجة نزلت.</p></div>
+    <div class="box why"><h4>ليه PCA خسّر؟</h4><p>PCA بيضغط الـ 338 عمود لعدد أقل، وبيحتفظ بالاتجاهات اللي فيها <b>تغيير أكبر</b> في الداتا. بس "التغيير الأكبر" مش بالضرورة هو اللي بيحدد <b>السعر</b>. فبيضيع معلومات مهمة زي "العربية دي F-150". والشجرة اتأذت أكتر، لأنها بقت بتسأل أسئلة على أعمدة مخلوطة ملهاش معنى.</p></div>
+  </div>
+  <div class="box ok"><h4>الـ Pipeline النهائي اللي طلع من التجارب</h4><p>features جديدة ← قص بـ IQR ← median + "missing" ← StandardScaler ← One-Hot ← من غير PCA ← الموديل. ومكتوب في <code>src/training.py</code> باسم <code>FINAL_PREPROCESSING</code>.</p></div>
+</section>
+
+<!-- ================================================= S9 -->
+<section id="s9">
+  <span class="step-no">STEP 9</span>
+  <h2>إزاي الموديل بيتدرب؟ وفين الـ epochs والـ batches؟</h2>
+  <p>ده سؤال مهم جدًا وممكن يتسأل: <b>إحنا مستخدمناش epochs ولا batches</b>. وده صح مش غلط.</p>
+  <div class="box info"><h4>ليه؟</h4><p>الـ epochs والـ batches بتوع الـ <b>Neural Networks</b> (Deep Learning): الشبكة بتشوف الداتا حتة حتة (batch)، وبتعدي عليها كلها كذا مرة (epochs)، وبتصلح أوزانها شوية بشوية. أما الموديلات الستة اللي الدكتور طالبها فهي <b>Machine Learning كلاسيكي</b> من مكتبة scikit-learn، وكل واحد بيتدرب على كل الداتا مرة واحدة بطريقته:</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>الموديل</th><th>بيتدرب إزاي</th><th>الحاجة اللي شبه "epochs" عنده</th></tr></thead>
+    <tbody>
+      <tr><td>Linear Regression</td><td>معادلة رياضية بتحسب أحسن أوزان مرة واحدة (least squares)</td><td>مفيش. بيخلص في حوالي ثانية ونص</td></tr>
+      <tr><td>Logistic Regression</td><td>بيصلح الأوزان خطوة بخطوة بخوارزمية lbfgs، على كل الداتا كل مرة</td><td><b>iterations</b>: آخر تدريب خلص في <span class="num">181</span> خطوة، والحد الأقصى 3000 (<code>max_iter</code>)</td></tr>
+      <tr><td>Decision Tree</td><td>بيبني الشجرة سؤال سؤال، وكل مرة بيختار أحسن سؤال يقسم بيه الداتا</td><td>مفيش. الشجرة النهائية عمقها 14 وفيها 803 ورقة</td></tr>
+      <tr><td>AdaBoost</td><td>بيبني شجرات صغيرة ورا بعض، وكل شجرة بتصلح غلط اللي قبلها</td><td><b>n_estimators</b> = عدد الشجرات: 100 في الـ regression و 150 في الـ classification</td></tr>
+      <tr><td>K-Means</td><td>بيحط المراكز ويحركها لحد ما تثبت</td><td><b>iterations</b>: ثبت بعد <span class="num">32</span> مرة. و<code>n_init=10</code> يعني جرب 10 بدايات وخد أحسنهم</td></tr>
+      <tr><td>Hierarchical</td><td>بيدمج أقرب مجموعتين، ويكرر لحد ما يوصل للعدد المطلوب</td><td>مفيش. خطوات الدمج n−1</td></tr>
+    </tbody></table></div>
+  <div class="box why"><h4>طب الـ hyperparameters اتختارت إزاي؟</h4><p>بـ <b>GridSearchCV</b>: بنكتب لستة بالقيم اللي عايزين نجربها (في <code>src/models.py</code> ← <code>PARAM_GRIDS</code>)، وهو بيجرب كل تركيبة بـ 5-fold CV ويختار أحسنها. ومع AdaBoost استخدمنا <b>RandomizedSearchCV</b>، اللي بيجرب 8 تركيبات عشوائية بس، لأن كل تدريب ليه بياخد حوالي دقيقتين.</p></div>
+</section>
+
+<!-- ================================================= S10 -->
+<section id="s10">
+  <span class="step-no">STEP 10</span>
+  <h2>Regression: توقع السعر</h2>
+  <div class="file">الملف: <code>notebooks/04_regression.ipynb</code> · الموديلات في <code>models/*_regressor.joblib</code></div>
+  <h3>الـ 3 موديلات ببساطة</h3>
+  <div class="two">
+    <div class="box info"><h4>Linear Regression</h4><p>بيدور على معادلة خط مستقيم: السعر = w₀ + w₁×العمر + w₂×العداد + ...، ويختار الأوزان اللي تخلي <b>مجموع مربعات الغلط أقل ما يمكن</b> (ده الـ fitting objective). دربناه على <b>log(السعر)</b>، وبيرجع دولار تاني أوتوماتيك (TransformedTargetRegressor). مثال: معامل العمر −0.274، يعني كل ما العمر يزيد 7 سنين، السعر بيتضرب في حوالي 0.76.</p></div>
+    <div class="box info"><h4>Decision Tree</h4><p>بيسأل أسئلة نعم ولا: "العمر أقل من 9؟" ولو أيوه "نوعها pickup؟" وهكذا، لحد ما يوصل لورقة، والتوقع هو متوسط أسعار العربيات اللي في الورقة دي. من غير حدود بيعمل 29,724 ورقة وبيحفظ الـ train (غلطه على الـ train 156 دولار بس، وعلى الـ validation 10,940). ده <b>overfitting</b>. الـ tuning اختار: عمق 14، وكل ورقة فيها 20 عربية على الأقل.</p></div>
+    <div class="box info"><h4>AdaBoost</h4><p>بدل شجرة واحدة كبيرة، بيدرب <b>100 شجرة</b> ورا بعض. كل شجرة بتدي وزن أكبر للعربيات اللي اللي قبلها غلطت فيها، والتوقع النهائي بيبقى من مجموع الشجرات. الـ tuning اختار: 100 شجرة، كل واحدة عمقها 8، و learning rate 0.05 (كل شجرة بتأثر شوية صغيرين، وده أثبت).</p></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>الموديل</th><th>CV RMSE</th><th>Test RMSE</th><th>Test MAE</th><th>R²</th><th>وقت التدريب</th><th>حجم الملف</th></tr></thead>
+    <tbody>
+      <tr class="win"><td>AdaBoost ⭐</td><td class="n">9,205</td><td class="n">9,334</td><td class="n">5,723</td><td class="n">0.646</td><td class="n">110 s</td><td class="n">4.2 MB</td></tr>
+      <tr><td>Linear Regression</td><td class="n">9,753</td><td class="n">9,520</td><td class="n">4,763</td><td class="n">0.632</td><td class="n">1.5 s</td><td class="n">45 KB</td></tr>
+      <tr><td>Decision Tree</td><td class="n">9,615</td><td class="n">9,792</td><td class="n">5,445</td><td class="n">0.611</td><td class="n">2 s</td><td class="n">206 KB</td></tr>
+    </tbody></table></div>
+  <div class="box why"><h4>ليه AdaBoost اتختار؟ وليه Linear عنده MAE أقل؟</h4><p>الاختيار <b>أوتوماتيك</b> على حسب أقل CV RMSE، والكود بيحفظ اسمه في <code>models/model_summary.json</code>. بس خد بالك: Linear Regression عنده أقل MAE، يعني <b>أدق مع العربية العادية</b>، لكن بيغلط غلطات كبيرة في العربيات الغالية، والـ RMSE بيعاقب الغلطات الكبيرة أكتر. اخترنا بالـ RMSE لأن الغلط الكبير في عربية غالية هو اللي بيكلف. ولو حد عايز يختار Linear، التطبيق بيسمحله.</p></div>
+  <div class="box warn"><h4>ليه R² بس 0.65؟</h4><p>حوالي تلت الاختلاف في الأسعار جاي من حاجات مش موجودة في الإعلان: الفئة (trim)، والحوادث، والحالة الحقيقية، والفصال. وكمان دي أسعار <b>مطلوبة</b> في الإعلان مش أسعار بيع فعلية. ده limitation في الداتا مش في الموديل.</p></div>
+</section>
+
+<!-- ================================================= S11 -->
+<section id="s11">
+  <span class="step-no">STEP 11</span>
+  <h2>Classification: فئة السعر</h2>
+  <div class="file">الملف: <code>notebooks/05_classification.ipynb</code></div>
+  <div class="box info"><h4>Logistic Regression بيعمل إيه؟</h4><p>بيحسب score لكل فئة من الـ 3 (معادلة خطية زي Linear Regression)، وبعدين بيحول الـ scores لاحتمالات مجموعها 100% بدالة اسمها <b>softmax</b>. وبيتدرب عشان يقلل <b>log-loss</b>، يعني بيتعاقب لما يكون واثق في إجابة غلط. وفيه "عقاب" على الأوزان الكبيرة (L2) بيتحكم فيه <code>C</code>، والـ tuning اختار <code>C=1</code>.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>الموديل</th><th>CV F1</th><th>Accuracy</th><th>F1</th><th>Specificity</th><th>ROC-AUC</th></tr></thead>
+    <tbody>
+      <tr class="win"><td>Logistic Regression ⭐</td><td class="n">0.782</td><td class="n">0.785</td><td class="n">0.785</td><td class="n">0.893</td><td class="n">0.918</td></tr>
+      <tr><td>AdaBoost</td><td class="n">0.750</td><td class="n">0.750</td><td class="n">0.753</td><td class="n">0.875</td><td class="n">0.895</td></tr>
+      <tr><td>Decision Tree</td><td class="n">0.731</td><td class="n">0.745</td><td class="n">0.745</td><td class="n">0.873</td><td class="n">0.878</td></tr>
+    </tbody></table></div>
+  <div class="two">
+    <div class="box why"><h4>ليه الموديل البسيط كسب هنا؟</h4><p>الفئة بتتغير <b>بنعومة</b> مع العمر والعداد: العربية بتنزل من غالية لمتوسطة لرخيصة بالتدريج. والموديل الخطي بيمسك العلاقة دي كويس. أما الشجرة فبتقطّعها لسلالم، وكمان بتعمل overfitting (F1 على الـ train 0.86 وعلى الـ validation 0.73).</p></div>
+    <div class="box info"><h4>الـ Confusion Matrix قالت إيه؟</h4><p>الغلط كله تقريبًا بين فئات جنب بعض (رخيصة↔متوسطة، ومتوسطة↔غالية). Logistic قال على عربية رخيصة إنها غالية (أو العكس) 118 مرة بس من 7,949. و"متوسطة" أصعب فئة لأنها على الحدود مع الاتنين.</p></div>
+  </div>
+  <h3>الـ Decision Threshold</h3>
+  <p>العادي إن الفئة اللي احتمالها أعلى هي اللي بتكسب. بس لو السؤال "هل العربية غالية؟"، نقدر نحرك الحد:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>الحد على P(غالية)</th><th>Precision</th><th>Recall</th><th>مناسب لمين</th></tr></thead>
+    <tbody>
+      <tr><td class="n">0.3</td><td class="n">0.76</td><td class="n">0.91</td><td>مشتري مش عايز تفوته ولا عربية غالية</td></tr>
+      <tr><td class="n">0.5</td><td class="n">0.85</td><td class="n">0.82</td><td>توازن</td></tr>
+      <tr><td class="n">0.6</td><td class="n">0.88</td><td class="n">0.75</td><td>لما الإنذار الغلط بيكلف، زي فحص الإعلانات المشبوهة</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ================================================= S12 -->
+<section id="s12">
+  <span class="step-no">STEP 12</span>
+  <h2>Clustering: شرائح السوق</h2>
+  <div class="file">الملفات: <code>notebooks/06_clustering.ipynb</code> · <code>src/clustering.py</code></div>
+  <p><b>الهدف:</b> نقسم العربيات لمجموعات متشابهة <b>من غير ما نقوله السعر</b>. الـ features: العمر، والعداد، والسلندرات، ونوع الجسم المجمّع، والوقود، والدفع.</p>
+  <div class="box info"><h4>K-Means و K-Means++</h4><p>K-Means بيحط k مراكز، وكل عربية بتروح لأقرب مركز، وبعدين كل مركز بيتنقل لنص عربياته، ويكرر لحد ما المراكز تثبت. الفرق في <b>البداية</b>: random بيختار المراكز الأولى عشوائي، أما <b>K-Means++</b> فبيختارهم بعيد عن بعض، فبيبدأ بداية أحسن. تجربة E08 جربت الاتنين 30 مرة: ++ وصل لحل كويس 70% من المرات، و random وصل 63%.</p></div>
+  <div class="box warn"><h4>مشكلة قابلتنا وحليناها</h4><p>أول محاولة كانت بالـ 13 نوع جسم + الفتيس، وطلّعت 3 مجموعات <b>كلهم أغلبهم SUV</b>، لأن الـ SUV هو الأكتر في كل حتة، فالمجموعات كانت ملهاش معنى. الحل: جمعنا أنواع الجسم في 5 (car و suv و truck و van و other)، وشلنا الفتيس لأن 90% منه automatic ومبيفرقش. وبعد كده المجموعات بقى ليها معنى.</p></div>
+  <div class="box why"><h4>k = 4 اتختار إزاي؟ وليه مش 3 زي الفئات؟</h4><p>جربنا k من 2 لـ 10، ورسمنا الـ <b>elbow</b> (الـ inertia: قد إيه العربيات بعيدة عن مراكزها) والـ <b>silhouette</b> (قد إيه المجموعات منفصلة). k=3 و k=4 كانوا متعادلين (0.187 و 0.186)، فاخترنا 4 لأنه بيدي تفاصيل أكتر. ومش لازم يساوي 3، لأن الـ clustering مبيشوفش السعر، ودي حاجة الدكتور كاتبها صراحةً.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>الشريحة</th><th>عدد</th><th>العمر</th><th>العداد</th><th>متوسط السعر*</th></tr></thead>
+    <tbody>
+      <tr><td>recent V6 4wd suv/truck (حديثة)</td><td class="n">12,283</td><td class="n">8</td><td class="n">85k</td><td class="n">$20,000</td></tr>
+      <tr><td>mid-age 4-cyl fwd car (اقتصادية)</td><td class="n">8,515</td><td class="n">10</td><td class="n">105k</td><td class="n">$10,000</td></tr>
+      <tr><td>older high-mileage V6 4wd (قديمة ومستهلكة)</td><td class="n">7,260</td><td class="n">15</td><td class="n">177k</td><td class="n">$7,000</td></tr>
+      <tr><td>classic V8 rwd (قديمة V8)</td><td class="n">3,734</td><td class="n">24</td><td class="n">109k</td><td class="n">$8,000</td></tr>
+    </tbody></table></div>
+  <p class="lede">* السعر مدخلش في الـ clustering. ضفناه بعدها بس عشان نفهم الشرائح، والحلو إن الشرائح طلعت أسعارها مختلفة فعلًا.</p>
+  <div class="box info"><h4>Hierarchical Clustering</h4><p>بيبدأ كل عربية لوحدها، ويدمج أقرب اتنين، ويكرر. والـ <b>dendrogram</b> رسمة شكلها شجرة بتوضح ترتيب الدمج، وتقدر تقصها عند أي ارتفاع وتاخد عدد مجموعات. اشتغلنا على <b>5,000 عربية بس</b> لأنه محتاج يحسب المسافة بين كل عربيتين، وعلى 31 ألف عربية ده حوالي مليار مسافة (حوالي 4GB رامات). وده مسموح في الملف بشرط نبرره.</p></div>
+  <div class="box warn"><h4>درس مهم: Linkage</h4><p>جربنا 4 طرق دمج. single و average و complete جابوا silhouette "أعلى"، بس لأنهم حطوا 99% من العربيات في مجموعة واحدة وكام عربية غريبة لوحدهم، وده تقسيم ملوش فايدة. <b>Ward</b> بس هو اللي ادّى مجموعات متوازنة. يعني <b>متبصش على المقياس لوحده، بص على أحجام المجموعات كمان</b>.</p></div>
+</section>
+
+<!-- ================================================= S13 -->
+<section id="s13">
+  <span class="step-no">STEP 13</span>
+  <h2>تجارب الموديلات (E06 – E09)</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>التجربة</th><th>السؤال</th><th>النتيجة</th></tr></thead>
+    <tbody>
+      <tr><td>E06</td><td>الإعدادات الافتراضية ولا بعد الـ tuning؟</td><td>AdaBoost regression: 13,124 ← 9,205 (−30%). الشجرة: 10,940 ← 9,615 (−12%). Linear و Logistic: من غير تغيير، لأن مفيش فيهم حاجة تقريبًا تتظبط.</td></tr>
+      <tr><td>E07</td><td>شجرة واحدة ولا AdaBoost؟ وتأثير عدد الشجرات والـ learning rate</td><td>AdaBoost أحسن في الاتنين (RMSE 9,205 مقابل 9,615، و F1 0.750 مقابل 0.731)، بس أبطأ 50 مرة. الشجرات بعمق 3 أحسن من العمق 1. والـ learning rate الكبير (1.0) في الـ regression بيوصل لأحسن نتيجة بعد 30 شجرة وبعدين بيبوظ (overfitting)، أما الصغير (0.05) فبيتحسن بثبات.</td></tr>
+      <tr><td>E08</td><td>K-Means random ولا ++؟</td><td>++ أثبت شوية: 70% مقابل 63% من المحاولات وصلت لحل كويس، وخطوات أقل (27 مقابل 31). الفرق صغير مع k=4.</td></tr>
+      <tr><td>E09</td><td>K-Means++ ولا Hierarchical؟</td><td>K-Means++ أحسن silhouette (0.186 مقابل 0.153 لـ Ward). وكمان K-Means++ بيقدر يحدد شريحة لعربية <b>جديدة</b>، و Hierarchical مبيقدرش. عشان كده التطبيق بيستخدم K-Means++.</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ================================================= S14 -->
+<section id="s14">
+  <span class="step-no">STEP 14</span>
+  <h2>رحلة عربية واحدة جوه النظام</h2>
+  <p>المستخدم كتب في التطبيق: <b>فورد F-150 XLT موديل 2018، العداد 60,000 ميل، 12 صورة</b>، وساب كل الباقي فاضي. ده اللي حصل بالأرقام الحقيقية:</p>
+  <div class="journey">
+    <div><p><b>Validation</b> (<code>src/inference.py</code>): السنة رقم وجوه النطاق (1980–2027) ✓، والماركة موجودة ✓، والعداد رقم موجب ✓. و12 حقل فاضي، فطلّع warning: "هيتملوا أوتوماتيك".</p></div>
+    <div><p><b>FeatureEngineer:</b> <code>car_age</code> = 2026 − 2018 = <span class="num">8</span>، و<code>miles_per_year</code> = 60,000 ÷ 8 = <span class="num">7,500</span>، و<code>model_base</code> = "f-150". و<code>cylinders_num</code> فاضي لأن السلندرات متكتبتش.</p></div>
+    <div><p><b>OutlierCapper:</b> كل الأرقام جوه الحدود (العداد أقل من 267,300)، فمحصلش أي قص.</p></div>
+    <div><p><b>Imputer:</b> السلندرات بقت <span class="num">6</span> (الـ median من الـ train)، و<code>condition</code> و<code>fuel</code> وباقي النصوص بقوا <code>"missing"</code>.</p></div>
+    <div><p><b>StandardScaler:</b> العمر (8 − 11.9) ÷ 7.0 = <span class="num">−0.56</span>، والعداد (60,000 − 113,925) ÷ 58,706 = <span class="num">−0.92</span>.</p></div>
+    <div><p><b>One-Hot:</b> <code>manufacturer_ford</code> = 1، و<code>model_base_f-150</code> = 1، و<code>condition_missing</code> = 1، وباقي أعمدتهم صفر. الإجمالي <b>338 رقم</b>، منهم 17 بس مش صفر.</p></div>
+    <div><p><b>الموديلات:</b> AdaBoost قال <b><span class="num">$24,036</span></b>. و Logistic قال <b>غالية</b> باحتمال <span class="num">83.7%</span> (متوسطة 15.1% ورخيصة 1.3%). و K-Means قال الشريحة <b>recent V6 4wd suv/truck</b>.</p></div>
+    <div><p><b>SHAP:</b> بيشرح السعر: إيه اللي رفعه (العمر الصغير، والعداد القليل) وإيه اللي نزّله.</p></div>
+  </div>
+  <div class="box why"><h4>ليه ده مهم تفهمه؟</h4><p>الدكتور ممكن يجرب في المناقشة عربية ناقصة بيانات أو بماركة غريبة. والرحلة دي بتوضح إن كل حاجة ليها خطة: الناقص بيتملا، والغريب بيروح لـ "infrequent"، والغلط بيترفض برسالة. ومفيش حاجة بتقع.</p></div>
+</section>
+
+<!-- ================================================= S15 -->
+<section id="s15">
+  <span class="step-no">STEP 15</span>
+  <h2>تطبيق Streamlit</h2>
+  <div class="file">الملف: <code>app/app.py</code> · التشغيل: <code>streamlit run app/app.py</code> ← <code>http://localhost:8501</code></div>
+  <p><b>Streamlit</b> مكتبة بتحول كود Python لموقع تفاعلي من غير HTML ولا JavaScript. ودي الواجهة اللي حد مبيعرفش برمجة يقدر يستخدمها، وده شرط في الملف.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>الصفحة</th><th>فيها إيه</th><th>شرط الدكتور اللي بتغطيه</th></tr></thead>
+    <tbody>
+      <tr><td>Overview</td><td>فكرة المشروع، وأرقام، ورسمة مسار التوقع</td><td>Project overview</td></tr>
+      <tr><td>Explore data</td><td>فلاتر (ماركة، نوع، سنة) ورسومات وإحصائيات، وكل رسومات الـ EDA</td><td>Dataset exploration view</td></tr>
+      <tr><td>Predict one car</td><td>فورم تملاه بإيدك وتختار فيه الموديل، وبيطلعلك السعر والفئة بالاحتمالات والشريحة وشرح SHAP</td><td>Manual entry + اختيار الموديل + regression/classification/clustering output</td></tr>
+      <tr><td>Batch prediction</td><td>ترفع CSV، وكل صف بياخد status و errors، وتنزّل النتيجة CSV. وفيه ملفات sample تنزلها وتجرب بيها</td><td>CSV upload + export + validation</td></tr>
+      <tr><td>Market segments</td><td>بروفايل كل شريحة، ورسمة PCA، والـ dendrogram، ومقارنات الـ linkage</td><td>Clustering view + profiles</td></tr>
+      <tr><td>Models &amp; experiments</td><td>جداول المقارنة، والرسومات، و slider الـ threshold، وكل التجارب</td><td>Model comparison results</td></tr>
+    </tbody></table></div>
+  <div class="box info"><h4>الـ Validation بيتعامل مع إيه؟ (<code>src/inference.py</code>)</h4>
+  <ul>
+    <li><b>أسماء أعمدة بكابيتال أو مسافات</b> (" YEAR ") ← بتتظبط. و"make" أو "mileage" بتتفهم كـ manufacturer و odometer.</li>
+    <li><b>ترتيب أعمدة مختلف</b> ← مش بيفرق.</li>
+    <li><b>أعمدة زيادة</b> (حتى <code>price</code>) ← بتتجاهل مع رسالة.</li>
+    <li><b>عمود ناقص</b> ← بيتملا. ولو الناقص <code>year</code> أو <code>manufacturer</code> بتطلع رسالة واضحة.</li>
+    <li><b>سنة نص أو في المستقبل، أو عداد سالب أو 10 مليون</b> ← الصف ده بس بيترفض برسالة، والباقي بيتوقع عادي.</li>
+    <li><b>ماركة أو لون جديد</b> ← warning، وبيتعامل معاه كـ "infrequent".</li>
+    <li><b>"98,500" بفاصلة</b> ← بتتفهم 98500.</li>
+  </ul>
+  <p>الملف <code>data/samples/sample_messy.csv</code> فيه 12 حالة صعبة زي دي عشان تجربها في المناقشة.</p></div>
+  <div class="box why"><h4>ليه الموديلات مش بتتدرب لما التطبيق يفتح؟</h4><p>لأن التدريب بياخد دقايق (AdaBoost لوحده حوالي دقيقتين). التطبيق بيحمّل الملفات الجاهزة من <code>models/</code> في ثانية. وده شرط في الملف: "Save and reload trained models without retraining".</p></div>
+</section>
+
+<!-- ================================================= S16 -->
+<section id="s16">
+  <span class="step-no">STEP 16</span>
+  <h2>الـ API: إيه هو وهستخدمه إزاي؟</h2>
+  <div class="file">الملف: <code>api/main.py</code> · التشغيل: <code>uvicorn api.main:app --port 8000</code></div>
+  <div class="box info"><h4>الـ API ببساطة</h4><p>تطبيق Streamlit معمول <b>للبني آدم</b>: شاشة وأزرار. أما الـ <b>API</b> فمعمول <b>لبرنامج تاني</b>: موقع، أو تطبيق موبايل، أو سكريبت. البرنامج ده بيبعت بيانات العربية في رسالة (JSON) على لينك، والـ API بيرد برسالة فيها التوقع. يعني الـ API هو "باب" بيخلي أي برنامج في الدنيا يستخدم الموديلات بتاعتنا من غير ما يعرف Python أو scikit-learn.</p></div>
+  <h3>الـ Endpoints (الأبواب)</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>الطلب</th><th>بيعمل إيه</th></tr></thead>
+    <tbody>
+      <tr><td><code>GET /health</code></td><td>"إنت شغال؟" وبيرد بـ ok وأسماء أحسن موديلين.</td></tr>
+      <tr><td><code>GET /models</code></td><td>أسماء الموديلات المتاحة، وحدود فئات السعر، وأسماء الشرائح.</td></tr>
+      <tr><td><code>POST /predict</code></td><td>تبعت لستة عربيات (JSON)، وترجعلك التوقعات.</td></tr>
+      <tr><td><code>POST /predict/csv</code></td><td>تبعت ملف CSV، ويرجعلك نفس الملف وعليه أعمدة التوقع.</td></tr>
+      <tr><td><code>/docs</code></td><td>صفحة توثيق تفاعلية بتتعمل أوتوماتيك. افتحها في المتصفح وجرب أي طلب بزرار "Try it out".</td></tr>
+    </tbody></table></div>
+  <h3>مثال: طلب ورد</h3>
+<pre>POST http://localhost:8000/predict
+[ {"year": 2018, "manufacturer": "ford", "model": "f-150", "odometer": 60000} ]
+
+# الرد:
+{ "models": {"regressor": "adaboost_regressor", "classifier": "logistic_regression"},
+  "messages": [],
+  "latency_ms": 596.1,
+  "results": [ { "status": "ok", "predicted_price": 24036.0, "predicted_band": "expensive",
+                 "prob_cheap": 0.0075, "prob_mid": 0.1236, "prob_expensive": 0.8689,
+                 "cluster": 0, "cluster_name": "recent V6 4wd suv/truck",
+                 "errors": "", "warnings": "13 optional field(s) empty -> imputed" } ] }</pre>
+  <p class="lede">ده رد حقيقي من الـ API بتاعنا. الـ <code>latency_ms</code> هنا كبير شوية لأنه أول طلب، والموديلات بتتحمل فيه.</p>
+  <h3>هتستخدمه إزاي؟ 3 طرق</h3>
+<pre># 1) من التيرمنال
+curl -X POST "http://localhost:8000/predict" -H "Content-Type: application/json" \
+     -d '[{"year": 2018, "manufacturer": "ford", "odometer": 60000}]'
+
+# 2) من Python
+import requests
+r = requests.post("http://localhost:8000/predict",
+                  json=[{"year": 2018, "manufacturer": "ford", "odometer": 60000}])
+print(r.json()["results"][0]["predicted_price"])
+
+// 3) من موقع (JavaScript)
+fetch("http://localhost:8000/predict", { method: "POST",
+  headers: {"Content-Type": "application/json"},
+  body: JSON.stringify([{year: 2018, manufacturer: "ford", odometer: 60000}]) })
+  .then(r => r.json()).then(d => console.log(d.results[0].predicted_price));</pre>
+  <div class="two">
+    <div class="box why"><h4>هربطه بإيه في الحقيقة؟</h4><ul>
+      <li><b>موقع إعلانات عربيات:</b> لما البائع يكتب بيانات عربيته، الموقع يسأل الـ API ويقوله "السعر المقترح 24,000".</li>
+      <li><b>تطبيق موبايل:</b> Flutter أو أي framework يبعت للـ API ويعرض النتيجة.</li>
+      <li><b>معرض عربيات:</b> سكريبت يبعت كل المخزون كـ CSV ويرجعله الأسعار.</li>
+    </ul></div>
+    <div class="box why"><h4>وفي المناقشة هتعمل إيه؟</h4><p>شغّل الـ API، وافتح <code>http://localhost:8000/docs</code>، واضغط على <code>POST /predict</code> ثم "Try it out"، واكتب عربية واضغط Execute. هتشوف الرد قدامك. وجرب كمان سنة 2050، هتلاقيه بيرد برسالة خطأ واضحة.</p></div>
+  </div>
+  <div class="box info"><h4>FastAPI؟</h4><p>FastAPI هي المكتبة اللي عملنا بيها الـ API. بتفحص شكل البيانات أوتوماتيك (لو بعت السنة نص، بترد بخطأ 422)، وبتعمل صفحة <code>/docs</code> لوحدها. و<code>uvicorn</code> هو "السيرفر" اللي بيشغلها.</p></div>
+</section>
+
+<!-- ================================================= S17 -->
+<section id="s17">
+  <span class="step-no">STEP 17</span>
+  <h2>البونص: SHAP و Docker والباقي</h2>
+  <p>الدكتور بيدي درجات بونص لو عملنا <b>3 تحديات</b> من لستة. إحنا عملنا 5، ومحسوبين منهم 3 أساسيين:</p>
+
+  <h3>1 · SHAP (Explainable AI)</h3>
+  <div class="file">الملفات: <code>src/explain.py</code> · <code>notebooks/07_explainability.ipynb</code> · وفي التطبيق: "Why this price?"</div>
+  <div class="box info"><h4>SHAP بيعمل إيه؟</h4><p>الموديل بيقول "السعر 24,000" ومبيقولش ليه. SHAP بيفصّل التوقع لمساهمات: <b>التوقع = متوسط كل العربيات + مساهمة كل feature</b>. وفكرته جاية من نظرية الألعاب: كل feature "لاعب" بيساهم في النتيجة، و SHAP بيحسب نصيب كل لاعب بالعدل.</p></div>
+  <p><b>مثال حقيقي من النوت بوك</b> (Decision Tree): متوسط توقع الموديل لكل العربيات <span class="num">$15,726</span>.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>عربية رخيصة (اتوقع <span class="num">$2,549</span>)</th><th>المساهمة</th><th>عربية غالية (اتوقع <span class="num">$94,720</span>)</th><th>المساهمة</th></tr></thead>
+    <tbody>
+      <tr><td>العمر 20 سنة</td><td class="n">−6,471</td><td>ديزل</td><td class="n">+24,327</td></tr>
+      <tr><td>العداد 135,631</td><td class="n">−3,000</td><td>العداد 10,797 بس</td><td class="n">+20,851</td></tr>
+      <tr><td>الحالة fair</td><td class="n">−1,621</td><td>عمرها 0 (جديدة)</td><td class="n">+19,871</td></tr>
+      <tr><td>14 صورة</td><td class="n">−1,426</td><td>دفع 4wd</td><td class="n">+4,396</td></tr>
+    </tbody></table></div>
+  <p><b>على مستوى كل العربيات:</b> أهم حاجتين عند الموديلين هما العداد والعمر.</p>
+  <div class="box why"><h4>ليه ده مفيد؟</h4><p>(1) المستخدم يثق في التوقع لما يفهم سببه. (2) نتأكد إن الموديل اتعلم حاجات منطقية (العمر بينزّل السعر ✓). (3) لو الموديل اتعلم حاجة غلط هنكتشفها. وفي التطبيق، كل توقع بيطلع معاه رسمة بالأعمدة اللي رفعت السعر واللي نزّلته.</p></div>
+
+  <h3>2 · REST API</h3>
+  <p>اتشرح فوق في الخطوة 16. ومعاه tests بتثبت إن الطلبات الصح بتنجح والغلط بترجع رسالة خطأ.</p>
+
+  <h3>3 · Docker</h3>
+  <div class="file">الملفات: <code>Dockerfile</code> · <code>docker-compose.yml</code> · <code>requirements-app.txt</code></div>
+  <div class="box info"><h4>Docker ببساطة</h4><p>مشكلة مشهورة: "الكود شغال عندي ومش شغال عندك"، بسبب إصدار Python مختلف أو مكتبة ناقصة. Docker بيعبّي المشروع كله في "علبة" (image): Python 3.12 + المكتبات بإصداراتها + الكود + الموديلات. أي جهاز عليه Docker يشغّل العلبة بأمر واحد، ويشتغل بالظبط زي عندنا.</p></div>
+<pre>docker compose up --build
+# التطبيق ← http://localhost:8501
+# الـ API  ← http://localhost:8000/docs</pre>
+  <div class="box warn"><h4>خد بالك</h4><p>ملفات Docker جاهزة، بس <b>لسه متجربتش</b> على جهازك، لأن Docker daemon مكانش شغال. قبل المناقشة شغّل <code>sudo systemctl start docker</code> وبعدين الأمر اللي فوق، واتأكد إنه شغال.</p></div>
+
+  <h3>زيادة: Automatic model selection و Dynamic threshold</h3>
+  <ul>
+    <li><b>Automatic model selection:</b> الكود بيختار أحسن موديل بنفسه (أقل CV RMSE وأعلى CV F1) ويحفظه في <code>model_summary.json</code>، والتطبيق والـ API بيستخدموه كـ default.</li>
+    <li><b>Dynamic threshold:</b> في صفحة Models، فيه slider بتحرك بيه حد "غالية"، وبتشوف الـ precision والـ recall والـ confusion matrix بيتغيروا على الـ test.</li>
+  </ul>
+</section>
+
+<!-- ================================================= S18 -->
+<section id="s18">
+  <span class="step-no">STEP 18</span>
+  <h2>الـ Tests</h2>
+  <div class="file">الملفات: <code>tests/test_validation.py</code> · <code>tests/test_models.py</code> · <code>tests/test_api.py</code> · التشغيل: <code>pytest -q</code></div>
+  <p>الـ tests كود بيجرب الكود بتاعنا أوتوماتيك. بدل ما تفتح التطبيق وتجرب 30 حالة بإيدك، بتكتب <code>pytest</code> وفي 10 ثواني تعرف كله شغال ولا لأ. <b>عندنا 31 test وكلهم ناجحين.</b></p>
+  <ul>
+    <li><b>Validation:</b> سنة نص بتترفض؟ ماركة فاضية بتترفض؟ أعمدة متلخبطة بتشتغل؟ "98,500" بتتفهم؟</li>
+    <li><b>Models:</b> الـ 9 تركيبات (3 regression × 3 classification) شغالين؟ عربية 2022 سعرها أعلى من 2008؟ الملف الـ messy مش بيوقع البرنامج؟</li>
+    <li><b>API:</b> <code>/health</code> شغال؟ طلب صح بيرجع سعر؟ سنة 2050 بترجع error؟ ملف فاضي بيرجع 422؟</li>
+  </ul>
+</section>
+
+<!-- ================================================= S19 -->
+<section id="s19">
+  <span class="step-no">STEP 19</span>
+  <h2>تشغيل كل حاجة</h2>
+<pre># مرة واحدة: البيئة والمكتبات
+cd ~/Desktop/project/used-cars-ds
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# التطبيق
+streamlit run app/app.py              # http://localhost:8501
+
+# الـ API (في تيرمنال تاني)
+uvicorn api.main:app --port 8000      # http://localhost:8000/docs
+
+# الاختبارات
+pytest -q
+
+# النوت بوكات: افتحها في VS Code واختار kernel اسمه "Python (used-cars-ds)"</pre>
+  <p>ترتيب النوت بوكات لو حبيت تعيد كل حاجة من الأول: 01 ← 02 ← 03 ← E01–E05 ← 04 ← 05 ← 06 ← E06–E09 ← 07. وكل ده مكتوب في <code>README.md</code>.</p>
+</section>
+
+<!-- ================================================= S20 -->
+<section id="s20">
+  <span class="step-no">STEP 20</span>
+  <h2>حدود المشروع (Limitations)</h2>
+  <p>الدكتور طالب نقولها، وقولها بثقة لأنها بتبين إنك فاهم:</p>
+  <ul>
+    <li>دي أسعار <b>مطلوبة</b> في الإعلان مش أسعار بيع فعلية، وفيها noise.</li>
+    <li>الداتا 5 أسابيع بس وفي أمريكا بس. والسوق بيتغير (مثلًا العربيات الكهربا بتزيد)، فالموديل محتاج يتدرب تاني كل فترة.</li>
+    <li>المعارض بتملا الحقول بشكل مش منتظم (مثلًا condition "salvage" بأسعار عالية).</li>
+    <li>العربيات قبل 1980 برا نطاق المشروع.</li>
+    <li>R² حوالي 0.65، فيه عوامل مهمة مش موجودة في الإعلان.</li>
+    <li>الـ clusters مش منفصلة جامد (silhouette حوالي 0.19)، لأن مواصفات العربيات متصلة ببعض.</li>
+    <li>اشتغلنا على عينة 50 ألف مش الداتا كلها.</li>
+  </ul>
+</section>
+
+<!-- ================================================= QA -->
+<section id="qa">
+  <h2>أسئلة المناقشة وإجاباتها</h2>
+  <details><summary>المشروع بيعمل إيه في جملتين؟</summary><p>بياخد بيانات إعلان عربية مستعملة، ويتوقع سعرها، ويقول هي رخيصة ولا متوسطة ولا غالية، ويحدد هي من أنهي شريحة في السوق. وكل ده من خلال تطبيق ويب و API.</p></details>
+  <details><summary>إيه هو الـ data leakage، ومنعتوه إزاي؟</summary><p>إن معلومة عن الإجابة تتسرب للموديل وقت التدريب، فنتيجته تطلع أحلى من الحقيقة. منعناه بـ 6 حاجات: شلنا <code>monthly_payment</code> و<code>description</code>، والـ Pipeline بيعمل fit على الـ train بس، وحدود الفئات من الـ train، والمكرر اتشال قبل التقسيم، واخترنا الموديلات بالـ CV مش بالـ test، والسعر مش input في الـ classification ولا في الـ clustering.</p></details>
+  <details><summary>ليه median مش mean؟</summary><p>الـ mean بيتأثر بالقيم المتطرفة (عربية واحدة بمليون ميل بتشد المتوسط)، والـ median لأ. ومع ذلك، تجربة E01 وضحت إن الفرق صغير جدًا عندنا (أقل من 1%).</p></details>
+  <details><summary>ليه "missing" مش mode؟</summary><p>الـ mode بتاع condition هو "excellent". لو ملينا بيه، 46% من العربيات هيبقوا "excellent" غلط. وكمان الـ missing وراه معلومة: المعارض بتسيبه فاضي 55% من المرات والأفراد 15%. فخليناه فئة والموديل يتعلم معناها.</p></details>
+  <details><summary>ليه مشيلتوش الـ outliers؟</summary><p>لأنها عربيات غالية حقيقية. E02 وضحت إن شيلها بيخلي الموديل يغلط جامد في العربيات الغالية. بدل كده قصينا المدخلات المتطرفة (IQR capping) وسبنا كل العربيات.</p></details>
+  <details><summary>استخدمتوا كام epoch و batch size؟</summary><p>مستخدمناش، لأن دي مصطلحات Neural Networks. موديلاتنا ML كلاسيكي بيتدرب على كل الداتا مرة واحدة. والحاجات اللي شبهها: Logistic اتدرب 181 iteration، و AdaBoost فيه 100/150 شجرة (n_estimators)، و K-Means ثبت بعد 32 iteration.</p></details>
+  <details><summary>ليه 5-fold CV؟</summary><p>عشان كل عربية في الـ train تتجرب كـ validation مرة، والنتيجة متبقاش معتمدة على تقسيمة واحدة محظوظة. والـ 5 رقم شائع بيوازن بين الدقة والوقت، وكمان الدكتور طالبه.</p></details>
+  <details><summary>إيه الفرق بين GridSearch و RandomizedSearch؟</summary><p>Grid بيجرب كل التركيبات (الشجرة: 45 تركيبة × 5 folds = 225 تدريب). Randomized بيجرب عدد محدد منها عشوائي (AdaBoost: 8)، لأن كل تدريب لـ AdaBoost بياخد حوالي دقيقتين.</p></details>
+  <details><summary>إيه هو overfitting وشفتوه فين؟</summary><p>الموديل بيحفظ الـ train بدل ما يفهم. الشجرة من غير حدود: غلطها 156 دولار على الـ train و10,940 على الـ validation. وحليناه بتحديد العمق (14) وحجم الورقة (20)، وجربنا الـ pruning بـ ccp_alpha.</p></details>
+  <details><summary>AdaBoost بيشتغل إزاي، و learning rate يعني إيه؟</summary><p>بيدرب شجرات صغيرة ورا بعض، وكل شجرة بتركز على الغلط اللي قبلها. والـ learning rate بيحدد كل شجرة بتأثر قد إيه: صغير يعني أبطأ بس أثبت، وكبير يعني أسرع بس ممكن يعمل overfitting. في E07 الـ 1.0 بوّظ بعد 30 شجرة، والـ 0.05 كان الأحسن.</p></details>
+  <details><summary>ليه AdaBoost اتختار للسعر رغم إن Linear عنده MAE أقل؟</summary><p>اخترنا بالـ CV RMSE، وAdaBoost كان الأقل. Linear أدق مع العربية العادية بس بيغلط غلطات كبيرة في الغالية، والـ RMSE بيعاقب الغلط الكبير. يعني المقياس اللي بتختاره هو اللي بيحدد مين يكسب.</p></details>
+  <details><summary>ليه k = 4؟</summary><p>بالـ elbow والـ silhouette: k=3 و k=4 كانوا متعادلين، فاخترنا 4 لتفاصيل أكتر. ومش لازم يساوي عدد فئات السعر لأن الـ clustering مبيشوفش السعر.</p></details>
+  <details><summary>ليه Hierarchical على 5,000 بس؟</summary><p>محتاج يحسب المسافة بين كل عربيتين. 31 ألف عربية يعني حوالي مليار مسافة (حوالي 4GB). والعينة عشوائية بـ seed ثابت، والملف بيسمح بكده لو اتبرر.</p></details>
+  <details><summary>ليه K-Means++ في التطبيق مش Hierarchical؟</summary><p>K-Means++ بيقدر يحدد شريحة لعربية جديدة (أقرب مركز)، و Hierarchical مبيقدرش. وكمان K-Means++ كان عنده silhouette أعلى في E09.</p></details>
+  <details><summary>لو دخّلت عربية بماركة جديدة أو بيانات ناقصة أو سنة غلط؟</summary><p>الماركة الجديدة بتروح لـ "infrequent" مع warning. والناقص بيتملا بالـ median أو "missing". والسنة الغلط بيترفض الصف ده بس برسالة واضحة. جرب <code>sample_messy.csv</code> قدامهم.</p></details>
+  <details><summary>الـ API ده إيه وبيفيد في إيه؟</summary><p>باب بيخلي أي برنامج تاني (موقع، موبايل، سكريبت) يستخدم الموديلات بإنه يبعت JSON ويستقبل JSON. اعمل demo من <code>/docs</code>.</p></details>
+  <details><summary>SHAP يعني إيه؟</summary><p>طريقة بتشرح التوقع: التوقع = متوسط كل العربيات + مساهمة كل feature. مثلًا العربية الغالية: كونها ديزل زوّد 24 ألف، وعدادها القليل زوّد 21 ألف.</p></details>
+  <details><summary>Docker بيفيد في إيه؟</summary><p>بيعبّي المشروع بكل مكتباته في علبة واحدة تشتغل على أي جهاز بأمر واحد، فمفيش مشكلة "شغال عندي ومش شغال عندك".</p></details>
+</section>
+</main>
+</div>
